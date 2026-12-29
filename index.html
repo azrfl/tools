@@ -3,95 +3,243 @@
 
 <head>
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RR7HN3SSPJ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RR7HN3SSPJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
 
-  gtag('config', 'G-RR7HN3SSPJ');
-</script>
-  
+    gtag('config', 'G-RR7HN3SSPJ');
+  </script>
+
   <meta charset="UTF-8" />
-  <title>Jadual Sekolah: Builder</title>
+  <title>Jadual Sekolah — Timetable Builder</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      /* Base colors */
-      --color-bg: #ffffff;
-      --color-text: #1f2933;
-      --color-muted: #6b7280;
-      /* Theme  */
-      --color-theme: 59 130 246;
-      /* blue-500 as RGB */
-      --color-theme-soft: rgba(var(--color-theme), 0.12);
-      --color-theme-medium: rgba(var(--color-theme), 0.25);
-      /* Borders & radius */
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --border-color: #e5e7eb;
-      /* Shadows */
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-      --shadow-focus: 0 0 0 3px var(--color-theme-soft);
-      /* Spacing */
-      --space-xs: 0.25rem;
-      --space-sm: 0.5rem;
-      --space-md: 0.75rem;
-      --space-lg: 1rem;
-      /* Motion */
+      /* App surfaces */
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      /* Text */
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      /* Brand accent */
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --primary-ring: rgba(37, 99, 235, 0.22);
+
+      /* Danger / Success */
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #059669;
+
+      /* Radii & Shadows */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+      --shadow-pop: 0 12px 32px -4px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+
+      /* Fonts */
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Timetable customizable */
+      --tt-border: #64748b;
+      --tt-row-height: 54px;
+      --tt-day-bg: #f1f5f9;
+      --tt-day-fg: #0f172a;
+      --tt-time-bg: #f8fafc;
+      --tt-time-fg: #0f172a;
+      --tt-time-accent: #1d4ed8;
+      --tt-body-bg: #ffffff;
+      --tt-recess-bg: #fffbeb;
+      --tt-recess-fg: #92400e;
+      --tt-recess-head-bg: #fef3c7;
       --ease: cubic-bezier(0.4, 0, 0.2, 1);
-      --duration-fast: 120ms;
-      --duration-normal: 200ms;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
     body {
-      font-family: system-ui, sans-serif;
-      background: #f3f4f6;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.07), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.06), transparent 32%),
+        var(--bg);
+      color: var(--text);
       margin: 0;
-      padding: 16px;
+      padding: 20px 16px 48px;
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .card {
-      background: #fff;
-      border-radius: 8px;
-      padding: 16px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, .1);
-      gap: 16px;
-    }
-
-    h2 {
-      margin-top: 0;
-    }
-
-    .row {
+    /* Top App Header */
+    .app-header {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
-      padding-top: 8px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      min-width: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
     }
 
-    #subjectStyleControls div label {
-      font-size: 14px;
-      font-weight: bold;
-      line-height: 1.5;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      max-width: 100%;
     }
 
-    #dayContent strong {
-      width: 100px
+    .brand > div {
+      min-width: 0;
     }
 
-    #dayContent select {
-      min-width: 60px
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55);
     }
 
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .version-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+      width: 100%;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-title-group > div {
+      min-width: 0;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Form Controls */
     input,
     select,
     textarea,
@@ -99,711 +247,4731 @@
       font: inherit;
     }
 
-    select:disabled {
-      background: #dedcdc;
-      width: 60px;
-      height: 30px;
-      border-radius: 15px;
-    }
-
-    input,
+    input[type="text"],
+    input[type="number"],
     select,
     textarea {
-      padding: var(--space-sm) var(--space-md);
+      width: 100%;
+      padding: 8px 11px;
+      font-size: 0.875rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background: #fff;
-      transition: border-color var(--duration-fast) var(--ease),
-        box-shadow var(--duration-fast) var(--ease);
+      transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease), background 140ms var(--ease);
     }
 
-    input[type="number"] {
-      text-align: right;
-      width: 47px
+    input[type="text"]:hover,
+    input[type="number"]:hover,
+    select:hover,
+    textarea:hover {
+      border-color: #94a3b8;
     }
 
     input:focus,
     select:focus,
     textarea:focus {
       outline: none;
-      border-color: rgb(var(--color-theme));
-      box-shadow: var(--shadow-focus);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-ring);
     }
 
     input::placeholder,
     textarea::placeholder {
-      color: var(--color-muted);
-    }
-
-    input,
-    select {
-      max-width: fit-content;
+      color: #94a3b8;
     }
 
     textarea {
       resize: vertical;
-      width: 90%
+      min-height: 39px;
+      height: 39px;
     }
 
-    .chip {
-      background: #e5e7eb;
-      border-radius: 12px;
-      padding: 4px 8px;
+    .field {
       display: flex;
-      gap: 6px;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field > label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    .setup-grid .field-wide {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 820px) {
+      .setup-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .setup-grid .field-wide {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+      .setup-grid .field-wide {
+        grid-column: span 1;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
       align-items: center;
-    }
-
-    .chip button {
-      border: none;
-      background: none;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
+      justify-content: center;
       gap: 6px;
-      padding-top: 8px;
-    }
-
-    table {
-      width: 1000px;
-      border-collapse: collapse;
-    }
-
-    th,
-    td {
-      border: 1px solid #ccc;
-      padding: 10px 6px;
-      text-align: center;
-      position: relative;
-    }
-
-    th {
-      background: #f7f7f7
-    }
-
-    .timeCell {
-      font-weight: bold;
-    }
-
-    .timeCell .start,
-    .timeCell .end {
-      position: absolute;
-      font-size: 11px;
-      font-family: monospace;
-      color: #0049a3;
-    }
-
-    .timeCell .start {
-      left: 3px;
-      top: 1px;
-    }
-
-    .timeCell .end {
-      bottom: 1px;
-      right: 3px
-    }
-
-    .dayCell {
-      font-weight: bold;
-    }
-
-    .lunch {
-      text-orientation: upright;
-      font-weight: bold;
-      vertical-align: middle;
-    }
-
-    input[type="color"] {
-      cursor: pointer;
-      /* Change cursor to pointer on hover */
-    }
-
-    .fontpicker {
-      border: none;
-      padding: 4px;
-      height: 13px;
-      border-radius: 50%;
-      /* Add rounded corners */
-      background-color: #727070;
-      margin-right: 10px
-    }
-
-    .bgpicker {
-      padding: 4px;
-      border: 0px solid #727070;
-      ;
-      /* Add rounded corners */
-      background-color: #f0f0f0;
-    }
-
-    #timeInputs input {
-      width: 60px
-    }
-
-    #preview {
-      height: fit-content;
-      max-width: max-content;
-      overflow-x: scroll;
-    }
-
-    .labelstart {
-      width: 100px
-    }
-
-    @media print {
-      .whide {
-        display: none;
-      }
-
-      body {
-        height: fit-content;
-        margin: 0px;
-        padding: 0px;
-        background: #fff;
-      }
-
-      .card {
-        box-shadow: none;
-      }
-
-      table {
-        box-shadow: 2px 2px 3px #ccc;
-      }
-
-      #preview {
-        height: 400px;
-        width: 1000px;
-        max-width: max-content;
-        overflow: hidden;
-      }
-
-      .container {
-        Width: 1005px;
-        margin: 0px;
-        background: none;
-      }
-
-      /* ---- B&W MODE ONLY ---- */
-      table,
-      td,
-      th,
-      .dayCell {
-        border: 2px solid #b5b5b5;
-      }
-
-      body.bw-print .dayCell,
-      body.bw-print .timeCell {
-        background: transparent !important;
-        color: #000 !important;
-      }
-    }
-
-    button {
-      padding: var(--space-sm) var(--space-lg);
-      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
       border: 1px solid transparent;
-      background: rgb(var(--color-theme));
-      color: #fff;
-      margin: 5px;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+      transition: all 140ms var(--ease);
+      text-decoration: none;
     }
 
-    .chip button {
-      padding: 1px 1px
-    }
-
-    button:hover {
-      background: #0049a3
-    }
-
-    button:active {
+    .btn:active {
       transform: translateY(1px);
     }
 
-    #timeInputs td,
-    .rowt td {
-      padding: 0px
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
     }
 
-    #timeInputs td input,
-    .rowt td select {
-      border: none;
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px -1px rgba(37, 99, 235, 0.35);
     }
 
-    .note {
-      color: #1f2933;
-      font-size: 8px;
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
     }
 
-    .wrap {
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: transparent;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--danger-soft);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+    }
+
+    .btn-icon {
+      padding: 7px 10px;
+    }
+
+    /* Auto Theme Panel */
+    .auto-theme-panel {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .auto-theme-head {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
 
-      label {
-        font-size: 12px;
+    .auto-theme-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-preview-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .theme-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      box-shadow: 0 1px 1px rgba(15, 23, 42, 0.08);
+    }
+
+    .auto-theme-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.35fr) minmax(170px, 1fr) minmax(170px, 1fr);
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 760px) {
+      .auto-theme-grid {
+        grid-template-columns: 1fr;
       }
     }
 
-    #subjectStyleControls .row div {
-      box-shadow: 2px 2px 3px #ccc;
+    .theme-action-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .theme-action-row select {
+      min-width: 0;
+      flex: 1;
+    }
+
+    /* Subject Add Bar & Emoji Picker */
+    .subject-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .subject-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 280px;
+      min-width: 0;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .subject-input-wrap input[type="text"] {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .emoji-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 50;
+      display: none;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-pop);
+      background: #fff;
+    }
+
+    .emoji-popover.open {
+      display: block;
+    }
+
+    .emoji-popover emoji-picker {
+      width: min(340px, 90vw);
+      height: 360px;
+    }
+
+    .helper-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .helper-hint kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    /* Unified Subject Swatch Chips */
+    .subject-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .subject-empty {
+      width: 100%;
+      padding: 18px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      background: var(--surface-subtle);
+    }
+
+    .subject-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 7px 5px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: transform 120ms var(--ease), box-shadow 120ms var(--ease);
+    }
+
+    .subject-pill:hover {
+      box-shadow: 0 3px 10px -2px rgba(15, 23, 42, 0.12);
+    }
+
+    .subject-pill-label {
+      padding: 0 2px;
+      user-select: none;
+    }
+
+    .color-dot-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .color-dot-wrap input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 50%;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .color-dot-wrap input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    .color-dot-wrap input[type="color"]::-webkit-color-swatch {
+      border: 1.5px solid rgba(15, 23, 42, 0.3);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .color-dot-wrap input[type="color"]::-moz-color-swatch {
+      border: 1.5px solid rgba(15, 23, 42, 0.3);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .color-dot-wrap.is-bg-picker::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--glyph-color, rgba(15, 23, 42, 0.45));
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .color-dot-wrap.is-text-picker::after {
+      content: "A";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      pointer-events: none;
+      color: var(--glyph-color, #fff);
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+    }
+
+    .pill-remove {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.12);
+      color: inherit;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 120ms var(--ease);
+    }
+
+    .pill-remove:hover {
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .legend-sample {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      background: #93c5fd;
+      display: inline-block;
+    }
+
+    .mini-swatch-text {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0f172a;
+      color: #fff;
+      font-size: 8px;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    /* Scroll wrappers */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Schedule Editor Table */
+    .editor-table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .editor-table th,
+    .editor-table td {
+      padding: 6px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .editor-table tr:last-child th,
+    .editor-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .editor-table th:last-child,
+    .editor-table td:last-child {
+      border-right: none;
+    }
+
+    .editor-table thead th {
+      background: var(--surface-subtle);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      padding: 8px 6px;
+    }
+
+    .editor-table thead tr.time-boundary-row th {
+      background: #f8fafc;
+      padding: 6px 4px;
+    }
+
+    .editor-table .sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface-subtle);
+      min-width: 98px;
+      max-width: 132px;
+      text-align: left;
+      padding: 8px 8px 8px 10px;
+      border-right: 1px solid var(--border-strong);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .day-label-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .row-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      padding: 0;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 13px;
+      flex-shrink: 0;
+      transition: all 120ms var(--ease);
+    }
+
+    .row-clear-btn:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .time-inputs-grid {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .time-slot-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 68px;
+      flex: 1;
+    }
+
+    .time-slot-field label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      text-align: center;
+    }
+
+    .time-slot-field input {
+      padding: 6px 5px;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      text-align: center;
+      border-radius: 6px;
+    }
+
+    .editor-table td.recess-col {
+      background: repeating-linear-gradient(
+        -45deg,
+        #f8fafc,
+        #f8fafc 6px,
+        #f1f5f9 6px,
+        #f1f5f9 12px
+      );
+      width: 44px;
+      min-width: 44px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    /* Info Tooltip Component */
+    .info-tip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      font-style: italic;
+      font-family: Georgia, serif;
+      line-height: 1;
+      cursor: help;
+      flex-shrink: 0;
+      vertical-align: middle;
+      transition: all 140ms var(--ease);
+    }
+
+    .info-tip:hover,
+    .info-tip:focus-visible {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      outline: none;
+    }
+
+    .info-tip::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%) translateY(4px);
+      width: max-content;
+      max-width: 240px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.72rem;
+      font-weight: 500;
+      line-height: 1.35;
+      text-align: center;
+      white-space: normal;
+      box-shadow: var(--shadow-pop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms var(--ease), transform 150ms var(--ease);
+      z-index: 60;
+    }
+
+    .info-tip::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 3px);
+      transform: translateX(-50%) translateY(4px);
+      border: 5px solid transparent;
+      border-top-color: #0f172a;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms var(--ease), transform 150ms var(--ease);
+      z-index: 60;
+    }
+
+    .info-tip:hover::after,
+    .info-tip:focus-visible::after,
+    .info-tip:hover::before,
+    .info-tip:focus-visible::before {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .section-tip-bar {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin-top: 12px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .section-tip-bar .info-tip {
+      margin-top: 1px;
+      cursor: default;
+    }
+
+    .section-tip-bar .info-tip::after,
+    .section-tip-bar .info-tip::before {
+      display: none;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .editor-table td.period-cell {
+      padding: 10px 7px 6px 4px;
+      min-width: 76px;
+      height: 54px;
+      position: relative;
+      background: #ffffff;
+      transition: background 150ms var(--ease), box-shadow 150ms var(--ease);
+    }
+
+    .editor-table td.period-cell.is-drop-target {
+      background: var(--primary-soft);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+
+    .editor-table td.period-cell.is-drop-target .slot-empty-hint {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.08);
+    }
+
+    .editor-table td.period-cell.is-tap-ready {
+      cursor: pointer;
+    }
+
+    .editor-table td.period-cell.is-tap-ready:hover {
+      background: var(--primary-soft);
+    }
+
+    .slot-empty-hint {
+      width: 100%;
+      min-height: 36px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      transition: all 150ms var(--ease);
+      user-select: none;
+    }
+
+    /* Placed Draggable Chip in Schedule Board */
+    .board-chip {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 36px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 160ms var(--ease),
+                  opacity 150ms var(--ease);
+      word-break: break-word;
+    }
+
+    .board-chip:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 10px -3px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      z-index: 4;
+    }
+
+    .board-chip:active {
+      cursor: grabbing;
+      transform: scale(0.97);
+    }
+
+    .board-chip.is-dragging {
+      opacity: 0.4;
+      transform: scale(0.94);
+    }
+
+    .board-chip.is-disposing {
+      opacity: 0;
+      transform: scale(0.65) translateY(-4px);
+      pointer-events: none;
+    }
+
+    /* Top X dispose handle */
+    .chip-dispose-btn {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.75);
+      width: 19px;
+      height: 19px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+      transition: opacity 150ms ease-in-out, transform 150ms ease-in-out, background 120ms ease;
+      z-index: 7;
+    }
+
+    .board-chip:hover .chip-dispose-btn,
+    .board-chip:focus-within .chip-dispose-btn,
+    .chip-dispose-btn:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .chip-dispose-btn:hover {
+      background: #b91c1c;
+      transform: translateX(-50%) scale(1.12);
+    }
+
+    /* Right arrow expand handle */
+    .chip-expand-btn {
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%) translateX(-4px) scale(0.78);
+      width: 20px;
+      height: 24px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1.5px solid #ffffff;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.38);
+      transition: opacity 160ms ease-in-out, transform 160ms ease-in-out, background 120ms ease;
+      z-index: 7;
+    }
+
+    /* Invisible right-edge hover buffer so arrow emerges easily */
+    .board-chip::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -10px;
+      bottom: 0;
+      width: 14px;
+      pointer-events: none;
+    }
+
+    .board-chip.no-expand::after {
+      display: none;
+    }
+
+    .board-chip:hover .chip-expand-btn,
+    .board-chip:focus-within .chip-expand-btn,
+    .chip-expand-btn:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) translateX(0) scale(1);
+    }
+
+    .chip-expand-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-50%) translateX(2px) scale(1.08);
+    }
+
+    /* Physical Chip Animations */
+    @keyframes chipSnap {
+      0% {
+        opacity: 0.35;
+        transform: scale(0.8);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes chipPushRight {
+      0% {
+        opacity: 0.65;
+        transform: translateX(-28px);
+      }
+      68% {
+        opacity: 1;
+        transform: translateX(3px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes chipGrowRight {
+      0% {
+        opacity: 0.4;
+        transform: scaleX(0.35) translateX(-14px);
+      }
+      70% {
+        opacity: 1;
+        transform: scaleX(1.04) translateX(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scaleX(1) translateX(0);
+      }
+    }
+
+    .board-chip.anim-snap {
+      animation: chipSnap 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .board-chip.anim-push {
+      animation: chipPushRight 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .board-chip.anim-grow {
+      transform-origin: left center;
+      animation: chipGrowRight 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Draggable Subject Chip Tray (Below Table) */
+    .chip-tray {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .chip-tray-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chip-tray-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .palette-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .palette-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 150ms var(--ease),
+                  opacity 140ms var(--ease);
+    }
+
+    .palette-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 10px -3px rgba(15, 23, 42, 0.2);
+    }
+
+    .palette-chip:active {
+      cursor: grabbing;
+      transform: scale(0.95);
+    }
+
+    .palette-chip.is-dragging {
+      opacity: 0.45;
+    }
+
+    .palette-chip.is-selected {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 2px;
+      transform: translateY(-2px);
+    }
+
+    .palette-empty {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+
+    .editor-table thead th.recess-head {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* Styling Toolbar inside Preview Card */
+    .style-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+
+    .style-toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .style-toolbar-row + .style-toolbar-row {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .color-pair-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .auto-theme-panel.is-preview-panel {
+      margin-bottom: 16px;
+    }
+
+    .range-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .range-control input[type="range"] {
+      width: 86px;
+      height: 18px;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .range-val {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .toggle-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-control input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .border-picker-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Live Preview Surface */
+    .preview-stage {
+      width: 100%;
+      overflow-x: auto;
+      padding: 6px 2px 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #preview {
+      background: #ffffff;
+      padding: 24px 26px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      width: 100%;
+      min-width: 860px;
+      margin: 0 auto;
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    #prevHeader {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+
+    #prevHeader:empty {
+      display: none;
+    }
+
+    .prev-meta {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .tt-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--tt-border);
+    }
+
+    #preview.is-sharp .tt-wrap {
+      border-radius: 0;
+    }
+
+    #table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    #table th,
+    #table td {
+      border: 1px solid var(--tt-border);
+      text-align: center;
+      vertical-align: middle;
+      padding: 6px 4px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    #table tr:first-child th {
+      border-top: none;
+    }
+
+    #table tr:last-child th,
+    #table tr:last-child td {
+      border-bottom: none;
+    }
+
+    #table tr th:first-child,
+    #table tr td:first-child {
+      border-left: none;
+    }
+
+    #table tr th:last-child,
+    #table tr td:last-child {
+      border-right: none;
+    }
+
+    #table th.corner-cell {
+      width: 118px;
+      height: 58px;
+      padding: 0;
+      position: relative;
+      background: var(--tt-time-bg);
+    }
+
+    .corner-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .corner-svg line {
+      stroke: var(--tt-border);
+      stroke-width: 1.5;
+    }
+
+    .corner-svg .corner-tri-day {
+      fill: var(--tt-day-bg);
+    }
+
+    .corner-time {
+      position: absolute;
+      top: 7px;
+      right: 9px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--tt-time-fg);
+      opacity: 0.8;
+    }
+
+    .corner-day {
+      position: absolute;
+      bottom: 7px;
+      left: 9px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--tt-day-fg);
+      opacity: 0.8;
+    }
+
+    #table th.timeCell {
+      background: var(--tt-time-bg);
+      color: var(--tt-time-fg);
+      font-weight: 800;
+      height: 58px;
+      position: relative;
+      padding: 16px 3px;
+      line-height: 1;
+    }
+
+    #table th.timeCell.is-break-head {
+      background: var(--tt-recess-head-bg);
+      color: var(--tt-recess-fg);
+      width: 58px;
+    }
+
+    #table th.timeCell .start,
+    #table th.timeCell .end {
+      position: absolute;
+      font-size: 10px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--tt-time-accent);
+      line-height: 1;
+    }
+
+    #table th.timeCell.is-break-head .start,
+    #table th.timeCell.is-break-head .end {
+      color: var(--tt-recess-fg);
+      opacity: 0.85;
+    }
+
+    #table th.timeCell .start {
+      left: 4px;
+      top: 4px;
+    }
+
+    #table th.timeCell .end {
+      right: 4px;
+      bottom: 4px;
+    }
+
+    #table.hide-times th.timeCell .start,
+    #table.hide-times th.timeCell .end {
+      display: none;
+    }
+
+    #table th.day-header {
+      background: var(--tt-day-bg);
+      color: var(--tt-day-fg);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 6px 8px;
+      height: var(--tt-row-height);
+    }
+
+    #table td.dayCell {
+      font-weight: 700;
+      height: var(--tt-row-height);
+      padding: 6px 4px;
+      line-height: 1.15;
+    }
+
+    #table td.dayCell.is-empty-cell {
+      background: var(--tt-body-bg);
+      color: #cbd5e1;
+    }
+
+    #table td.dayCell .cell-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      line-height: 1.15;
+      padding: 4px 4px;
+    }
+
+    /* Effect cell padding & board textures */
+    #table.has-effect td.dayCell {
+      padding: 5px;
+      background: var(--tt-body-bg);
+    }
+
+    #table.has-effect td.dayCell .cell-inner {
+      min-height: calc(var(--tt-row-height) - 10px);
+    }
+
+    #table.effect-button3d td.dayCell {
+      padding: 5px 5px 8px;
+      background: var(--tt-body-bg);
+    }
+
+    #table.effect-button3d td.dayCell .cell-inner {
+      min-height: calc(var(--tt-row-height) - 13px);
+      border-radius: 10px;
+    }
+
+    #table.effect-holes td.dayCell {
+      padding: 6px 6px;
+      background: var(--tt-body-bg);
+    }
+
+    #table.effect-holes:not(.has-custom-body) td.dayCell {
+      background: #e6dfd3;
+    }
+
+    #table.effect-holes td.dayCell .cell-inner {
+      min-height: calc(var(--tt-row-height) - 12px);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    #table.effect-holes td.dayCell.is-empty-cell .cell-inner {
+      background: rgba(15, 23, 42, 0.06);
+      box-shadow:
+        inset 0 4px 9px rgba(15, 23, 42, 0.16),
+        inset 0 -2px 4px rgba(255, 255, 255, 0.55),
+        0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    #table.effect-tile td.dayCell {
+      padding: 5px;
+      background: var(--tt-body-bg);
+    }
+
+    #table.effect-tile td.dayCell .cell-inner {
+      min-height: calc(var(--tt-row-height) - 10px);
+      border-radius: 10px;
+    }
+
+    #table.effect-pillow td.dayCell {
+      padding: 5px;
+      background: var(--tt-body-bg);
+    }
+
+    #table.effect-pillow td.dayCell .cell-inner {
+      min-height: calc(var(--tt-row-height) - 10px);
+      border-radius: 18px;
+    }
+
+    #table.effect-sticker td.dayCell {
+      padding: 5px 7px 7px 5px;
+      background: var(--tt-body-bg);
+    }
+
+    #table.effect-sticker td.dayCell .cell-inner {
+      min-height: calc(var(--tt-row-height) - 12px);
+      border-radius: 8px;
+    }
+
+    #table.effect-inset td.dayCell {
+      padding: 5px;
+      background: var(--tt-body-bg);
+    }
+
+    #table.effect-inset:not(.has-custom-body) td.dayCell {
+      background: #e2e8f0;
+    }
+
+    #table.effect-inset td.dayCell .cell-inner {
+      min-height: calc(var(--tt-row-height) - 10px);
+      border-radius: 6px;
+    }
+
+    #table.effect-inset td.dayCell.is-empty-cell .cell-inner {
+      background: rgba(15, 23, 42, 0.04);
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.12);
+    }
+
+    #table td.lunch {
+      background: var(--tt-recess-bg);
+      color: var(--tt-recess-fg);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 13px;
+      line-height: 1.35;
+      padding: 8px 4px;
+      width: 58px;
+    }
+
+    .preview-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    #prevFooter {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      white-space: pre-wrap;
+    }
+
+    .prev-watermark {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* Export bar */
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .export-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stats-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* App footer */
+    .app-footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-pop);
+      animation: toastIn 180ms var(--ease);
+    }
+
+    .toast button {
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #93c5fd;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .toast button:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .toast.is-error {
+      background: #991b1b;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 640px) {
+      body {
+        padding: 12px 10px 40px;
+      }
+
+      .card {
+        padding: 14px;
+      }
+
+      .app-header {
+        padding: 12px 14px;
+      }
+
+      .header-actions {
+        width: 100%;
+      }
+
+      .header-actions .btn {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+      }
+
+      #preview {
+        padding: 16px;
+      }
+    }
+
+    /* Compact UI Scale (11px base for smaller screens) */
+    body {
+      font-size: 11px;
+      padding: 10px 10px 28px;
+      line-height: 1.35;
+    }
+
+    .container {
+      max-width: 1140px;
+      gap: 10px;
+    }
+
+    /* Header */
+    .app-header {
+      padding: 8px 12px;
+      gap: 8px;
+      border-radius: 12px;
+    }
+
+    .brand {
+      gap: 9px;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+    }
+
+    .brand-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      gap: 6px;
+    }
+
+    .version-badge {
+      font-size: 9px;
+      padding: 1px 5px;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      gap: 5px;
+    }
+
+    /* Cards */
+    .card {
+      padding: 12px 13px;
+      border-radius: 12px;
+    }
+
+    .card-header {
+      margin-bottom: 9px;
+      gap: 6px;
+    }
+
+    .card-title-group {
+      gap: 7px;
+    }
+
+    .step-badge {
+      width: 19px;
+      height: 19px;
+      font-size: 10px;
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      gap: 5px;
+    }
+
+    .card-desc {
+      font-size: 10px;
+    }
+
+    /* Form Controls */
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      padding: 5px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+
+    textarea {
+      min-height: 29px;
+      height: 29px;
+    }
+
+    .field {
+      gap: 3px;
+    }
+
+    .field > label {
+      font-size: 9px;
+      letter-spacing: 0.04em;
+    }
+
+    .setup-grid {
+      gap: 8px 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 5px 10px;
+      font-size: 11px;
+      gap: 4px;
+      border-radius: 6px;
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 10.5px;
+    }
+
+    .btn-icon {
+      padding: 4px 7px;
+    }
+
+    .card-actions {
+      gap: 4px;
+    }
+
+    /* Auto Theme Panel */
+    .auto-theme-panel {
+      padding: 8px 10px;
+      margin-bottom: 9px;
+      border-radius: 9px;
+    }
+
+    .auto-theme-panel.is-preview-panel {
+      margin-bottom: 10px;
+    }
+
+    .auto-theme-head {
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+
+    .auto-theme-title {
+      font-size: 9.5px;
+      gap: 4px;
+    }
+
+    .auto-theme-grid {
+      gap: 8px;
+      grid-template-columns: minmax(190px, 1.35fr) minmax(145px, 1fr) minmax(145px, 1fr);
+    }
+
+    .theme-dot {
+      width: 11px;
+      height: 11px;
+    }
+
+    .theme-action-row {
+      gap: 4px;
+    }
+
+    /* Subject Bar & Swatch Chips */
+    .subject-toolbar {
+      gap: 7px;
+    }
+
+    .subject-input-wrap {
+      gap: 5px;
+      max-width: 360px;
+    }
+
+    .subject-chips {
+      gap: 5px;
+      margin-top: 9px;
+    }
+
+    .subject-empty {
+      padding: 11px;
+      font-size: 10.5px;
+    }
+
+    .subject-pill {
+      padding: 3px 5px 3px 5px;
+      gap: 5px;
+      font-size: 10.5px;
+    }
+
+    .color-dot-wrap,
+    .color-dot-wrap input[type="color"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    .color-dot-wrap.is-text-picker::after {
+      font-size: 8.5px;
+    }
+
+    .color-dot-wrap.is-bg-picker::after {
+      width: 4.5px;
+      height: 4.5px;
+    }
+
+    .pill-remove {
+      width: 15px;
+      height: 15px;
+      font-size: 11px;
+    }
+
+    .legend-bar {
+      margin-top: 8px;
+      padding-top: 7px;
+      font-size: 9.5px;
+      gap: 6px;
+    }
+
+    .legend-items {
+      gap: 10px;
+    }
+
+    .mini-swatch,
+    .mini-swatch-text {
+      width: 10px;
+      height: 10px;
+      font-size: 7px;
+    }
+
+    /* Helper hints & Info Tooltips */
+    .helper-hint {
+      font-size: 9.5px;
+    }
+
+    .helper-hint kbd {
+      font-size: 8.5px;
+      padding: 0 3px;
+    }
+
+    .info-tip {
+      width: 14px;
+      height: 14px;
+      font-size: 9.5px;
+    }
+
+    .info-tip::after {
+      font-size: 10px;
+      padding: 5px 8px;
+      max-width: 210px;
+      border-radius: 6px;
+    }
+
+    .section-tip-bar {
+      margin-top: 8px;
+      padding: 5px 8px;
+      font-size: 10px;
+      gap: 6px;
+      border-radius: 6px;
+    }
+
+    /* Times & Draggable Schedule Grid */
+    .time-inputs-grid {
+      gap: 4px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+
+    .time-slot-field {
+      min-width: 48px;
+      gap: 2px;
+    }
+
+    .time-slot-field label {
+      font-size: 8.5px;
+    }
+
+    .time-slot-field input {
+      padding: 4px 2px;
+      font-size: 10px;
+      border-radius: 5px;
+    }
+
+    .editor-table {
+      min-width: 620px;
+    }
+
+    .editor-table thead th {
+      font-size: 9.5px;
+      padding: 5px 3px;
+    }
+
+    .editor-table .sticky-col {
+      min-width: 78px;
+      max-width: 106px;
+      padding: 4px 6px;
+      font-size: 10px;
+    }
+
+    .row-clear-btn {
+      width: 16px;
+      height: 16px;
+      font-size: 11px;
+    }
+
+    .editor-table td.recess-col {
+      width: 28px;
+      min-width: 28px;
+      font-size: 9.5px;
+    }
+
+    .editor-table td.period-cell {
+      padding: 7px 5px 4px 3px;
+      min-width: 56px;
+      height: 36px;
+    }
+
+    .slot-empty-hint {
+      min-height: 26px;
+      border-radius: 6px;
+      font-size: 9.5px;
+    }
+
+    .board-chip {
+      min-height: 26px;
+      padding: 3px 5px;
+      font-size: 10px;
+      border-radius: 6px;
+    }
+
+    .chip-dispose-btn {
+      width: 15px;
+      height: 15px;
+      font-size: 10px;
+      top: -8px;
+    }
+
+    .chip-expand-btn {
+      width: 15px;
+      height: 18px;
+      font-size: 10px;
+      right: -8px;
+      border-radius: 5px;
+    }
+
+    .chip-tray {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+    }
+
+    .chip-tray-head {
+      margin-bottom: 6px;
+    }
+
+    .chip-tray-title {
+      font-size: 9.5px;
+    }
+
+    .palette-chips {
+      gap: 4px;
+    }
+
+    .palette-chip {
+      padding: 3px 8px;
+      font-size: 10px;
+    }
+
+    .palette-empty {
+      font-size: 10px;
+    }
+
+    /* Section 4 Styling Toolbar & Preview */
+    .stats-pill {
+      font-size: 9.5px;
+      padding: 3px 8px;
+    }
+
+    .style-toolbar {
+      gap: 7px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border-radius: 9px;
+    }
+
+    .style-toolbar-row {
+      gap: 7px 11px;
+    }
+
+    .style-toolbar-row + .style-toolbar-row {
+      padding-top: 7px;
+    }
+
+    .range-control {
+      font-size: 10px;
+      gap: 5px;
+    }
+
+    .range-control input[type="range"] {
+      width: 64px;
+      height: 14px;
+    }
+
+    .range-val {
+      font-size: 9px;
+      padding: 1px 4px;
+      min-width: 26px;
+    }
+
+    .color-pair-chip {
+      font-size: 9.5px;
+      gap: 4px;
+      padding: 2px 6px 2px 7px;
+    }
+
+    .toggle-control {
+      font-size: 10px;
+      gap: 4px;
+    }
+
+    .toggle-control input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+    }
+
+    #preview {
+      padding: 14px 16px 12px;
+      min-width: 700px;
+    }
+
+    .preview-top {
+      margin-bottom: 8px;
+    }
+
+    #prevHeader {
+      font-size: 18px;
+    }
+
+    .prev-meta {
+      font-size: 9.5px;
+    }
+
+    .preview-bottom {
+      margin-top: 7px;
+    }
+
+    #prevFooter {
+      font-size: 11px;
+    }
+
+    .prev-watermark {
+      font-size: 9px;
+    }
+
+    .export-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      gap: 8px;
+    }
+
+    .export-buttons {
+      gap: 6px;
+    }
+
+    .app-footer {
+      font-size: 9.5px;
+      padding-top: 2px;
+    }
+
+    .toast {
+      font-size: 10.5px;
+      padding: 7px 11px;
+      gap: 8px;
+      border-radius: 8px;
+    }
+
+    .toast button {
+      font-size: 10px;
+      padding: 2px 7px;
+    }
+
+    @media (max-width: 760px) {
+      .auto-theme-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Styles */
+    @page {
+      size: landscape;
+      margin: 8mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        min-height: 0 !important;
+      }
+
+      .whide,
+      .toast-region,
+      .prev-watermark {
+        display: none !important;
+      }
+
+      .container {
+        max-width: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        gap: 0 !important;
+      }
+
+      .card.preview-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+      }
+
+      .preview-stage {
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+
+      #preview {
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+
+      .tt-wrap {
+        border: 2px solid var(--tt-border) !important;
+      }
+
+      #table th,
+      #table td {
+        border: 1px solid var(--tt-border) !important;
+      }
+
+      #table tr:first-child th {
+        border-top: none !important;
+      }
+
+      #table tr:last-child th,
+      #table tr:last-child td {
+        border-bottom: none !important;
+      }
+
+      #table tr th:first-child,
+      #table tr td:first-child {
+        border-left: none !important;
+      }
+
+      #table tr th:last-child,
+      #table tr td:last-child {
+        border-right: none !important;
+      }
+
+      /* Strict B&W print mode */
+      body.bw-print #preview,
+      body.bw-print #table,
+      body.bw-print #table th,
+      body.bw-print #table td,
+      body.bw-print #table td.dayCell,
+      body.bw-print #table td.dayCell .cell-inner,
+      body.bw-print #table th.timeCell,
+      body.bw-print #table th.day-header,
+      body.bw-print #table td.lunch,
+      body.bw-print #table th.corner-cell {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+
+      body.bw-print #table td.dayCell .cell-inner {
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+      }
+
+      body.bw-print .corner-svg .corner-tri-day {
+        fill: #ffffff !important;
+      }
+
+      body.bw-print .corner-svg line {
+        stroke: #000000 !important;
+      }
+
+      body.bw-print .tt-wrap {
+        border: 2px solid #000000 !important;
+      }
+
+      body.bw-print #table th,
+      body.bw-print #table td {
+        border: 1px solid #000000 !important;
+      }
+
+      body.bw-print #table tr:first-child th {
+        border-top: none !important;
+      }
+
+      body.bw-print #table tr:last-child th,
+      body.bw-print #table tr:last-child td {
+        border-bottom: none !important;
+      }
+
+      body.bw-print #table tr th:first-child,
+      body.bw-print #table tr td:first-child {
+        border-left: none !important;
+      }
+
+      body.bw-print #table tr th:last-child,
+      body.bw-print #table tr td:last-child {
+        border-right: none !important;
+      }
+
+      body.bw-print #table th.timeCell .start,
+      body.bw-print #table th.timeCell .end,
+      body.bw-print .corner-time,
+      body.bw-print .corner-day,
+      body.bw-print #prevHeader,
+      body.bw-print #prevFooter,
+      body.bw-print .prev-meta {
+        color: #000000 !important;
+      }
     }
   </style>
+
   <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 
 <body>
   <div class="container">
-    <!-- A -->
-    <div class="card whide">
-      <h2>Jadual Sekolah Builder</h2>
-      <hr>
-      <div class="note">©github.com/azrfl | Version 1.0.1 | 2026</div>
-      <hr>
-      <div class="row">
-        <div class="wrap">
-          <label>Day format</label>
+    <!-- App Header -->
+    <header class="app-header whide">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <line x1="9" y1="10" x2="9" y2="22"></line>
+            <line x1="15" y1="10" x2="15" y2="22"></line>
+            <line x1="3" y1="16" x2="21" y2="16"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">
+            Jadual Sekolah Builder
+            <span class="version-badge">v2.0</span>
+          </h1>
+          <p class="brand-sub">Simple, printable school timetable maker &mdash; auto-saved in your browser</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnExportJson" title="Download backup JSON">
+          Export JSON
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnImportJson" title="Load backup JSON">
+          Import JSON
+        </button>
+        <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+        <button type="button" class="btn btn-ghost btn-sm" id="btnResetSample">
+          Reset Sample
+        </button>
+        <button type="button" class="btn btn-danger-ghost btn-sm" id="btnClearGrid">
+          Clear Schedule
+        </button>
+      </div>
+    </header>
+
+    <!-- Step 1: Setup -->
+    <section class="card whide">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="step-badge">1</span>
+          <div>
+            <h2 class="card-title">
+              Timetable Setup
+              <span class="info-tip" tabindex="0" data-tip="Pick day format, period count, and recess slot. Set recess to 0 to turn it off.">i</span>
+            </h2>
+            <p class="card-desc">Choose days, number of periods, recess slot, and labels.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="field">
+          <label for="dayFormat">Day Format</label>
           <select id="dayFormat"></select>
         </div>
-        <div class="wrap"> <label>Total blocks (incl. R):</label>
-          <input type="number" id="blocks" min="6" max="20" />
+
+        <div class="field">
+          <label for="blocks">Total Periods (incl. R)</label>
+          <input type="number" id="blocks" min="4" max="20" />
         </div>
 
-        <div class="wrap"> <label>Recess Text:</label>
-          <input type="text" id="breakText" placeholder="Lunch" style="width:110px" />
+        <div class="field">
+          <label for="breakAt">Recess Slot (0 = None)</label>
+          <input type="number" id="breakAt" min="0" max="20" />
         </div>
 
-        <div class="wrap">
-          <label>2nd Half Start:</label>
-          <input type="number" id="breakAt" min="1" />
+        <div class="field">
+          <label for="breakText">Recess Label</label>
+          <input type="text" id="breakText" placeholder="REHAT" maxlength="20" />
         </div>
 
-        <div class="wrap">
-        <label>Header / Class Name</label>
-        <input id="headerText" />
+        <div class="field field-wide">
+          <label for="headerText">Header / Class Name</label>
+          <input type="text" id="headerText" placeholder="e.g. 4 GIGIH (2026)" />
         </div>
 
+        <div class="field field-wide">
+          <label for="footerText">Footer / Remark</label>
+          <textarea id="footerText" rows="1" placeholder="Optional teacher note, term, or year"></textarea>
+        </div>
       </div>
-      <div class="row">
-        <div class="wrap">
-        <label>Subjects</label> 
-        <input id="subjectInput" placeholder="Enter Subject" /></div>
-        
-        <button onclick="showemoji()">😀</button>
-         </div>
-
-        <emoji-picker emoji-version="15.0" class="light" id="emojidiv" style="display:none"></emoji-picker>
-
-        <div class="chips" id="subjectChips"></div>
-     
-      
-      <br>
-      <table>
-        <thead>
-          <tr id="timeInputs"></tr>
-        </thead>
-        <tbody id="dayContent"></tbody>
-      </table>
-      <br>
-      <label>Footer / Remark</label> <br>
-      <textarea id="footerText"></textarea>
-    </div>
-    <!-- B -->
-    <div class="card whide">
-      <h2>Styling</h2>
-      <div id="subjectStyles"></div>
-      <div class="row">
-        <label>Day/Time font size</label>
-        <input type="range" id="fsTime" min="8" max="18" />
-        <label>Subject font size</label>
-        <input type="range" id="fsSubject" min="8" max="24" />
+      <div class="section-tip-bar">
+        <span class="info-tip" aria-hidden="true">i</span>
+        <span>All changes auto-save in your browser. Switching Day Format keeps your scheduled periods.</span>
       </div>
-      <div id="subjectStyleControls"></div>
-      <div style="display:none">
-        <label>Border color</label>
-        <input type="color" id="borderColor" />
+    </section>
+
+    <!-- Step 2: Subjects & Colors -->
+    <section class="card whide">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="step-badge">2</span>
+          <div>
+            <h2 class="card-title">
+              Subjects &amp; Colors
+              <span class="info-tip" tabindex="0" data-tip="Add subjects, apply an Auto Theme, or click each badge's circles to tune colors.">i</span>
+            </h2>
+            <p class="card-desc">Add subjects with optional emojis, auto-theme colors, gradient, and 3D effects.</p>
+          </div>
+        </div>
+        <a href="#previewCard" class="btn btn-ghost btn-sm">Preview ↓</a>
       </div>
-    </div>
-    <!-- C -->
-    <div class="card" id="preview">
-      <h2 id="prevHeader"></h2>
-      <table id="table"></table>
-      <p id="prevFooter"></p>
-    </div>
-    <div class="card whide">
-      <h2>Output</h2>
-      <button onclick="printColor()">Print PDF (Color)</button>
-      <button onclick="printBW()">Print PDF(B & W)</button>
-      <button onclick="downloadDivAsPNG('preview', 'Jadual.png')">
-        Download PNG Image
-      </button>
-    </div>
+
+      <!-- Auto Theme Panel -->
+      <div class="auto-theme-panel">
+        <div class="auto-theme-head">
+          <span class="auto-theme-title">✨ Auto Theme</span>
+          <div class="theme-preview-dots" id="themePreviewDots" aria-hidden="true"></div>
+        </div>
+        <div class="auto-theme-grid">
+          <div class="field">
+            <label for="autoThemeSelect">Color Theme</label>
+            <div class="theme-action-row">
+              <select id="autoThemeSelect"></select>
+              <button type="button" class="btn btn-primary btn-sm" id="btnApplyTheme">Apply</button>
+              <button type="button" class="btn btn-secondary btn-sm btn-icon" id="btnShuffleTheme" title="Shuffle colors from selected theme" aria-label="Shuffle theme colors">🔀</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="gradientMode">Gradient (White → Color)</label>
+            <select id="gradientMode"></select>
+          </div>
+
+          <div class="field">
+            <label for="effectMode">Effect</label>
+            <select id="effectMode"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="subject-toolbar">
+        <div class="subject-input-wrap">
+          <input type="text" id="subjectInput" placeholder="Type subject (e.g. BM, Math, SN)..." autocomplete="off" />
+          <button type="button" class="btn btn-secondary btn-icon" id="btnEmoji" aria-label="Insert emoji" title="Insert emoji">😀</button>
+          <button type="button" class="btn btn-primary" id="btnAddSubject">Add</button>
+        </div>
+        <span class="helper-hint">Press <kbd>Enter</kbd> or separate multiple with <kbd>,</kbd></span>
+
+        <div class="emoji-popover" id="emojiPopover" role="dialog" aria-label="Emoji picker">
+          <emoji-picker emoji-version="15.0" class="light" id="emojiPicker"></emoji-picker>
+        </div>
+      </div>
+
+      <div class="subject-chips" id="subjectChips"></div>
+
+      <div class="legend-bar">
+        <div class="legend-items">
+          <span class="legend-sample"><span class="mini-swatch"></span> Background color</span>
+          <span class="legend-sample"><span class="mini-swatch-text">A</span> Text color</span>
+        </div>
+        <span id="subjectCountLabel">0 subjects</span>
+      </div>
+
+      <div class="section-tip-bar">
+        <span class="info-tip" aria-hidden="true">i</span>
+        <span>Gradients blend white into each subject's color. Use <strong>Apply</strong> to recolor all subjects, or <strong>🔀</strong> to shuffle.</span>
+      </div>
+    </section>
+
+    <!-- Step 3: Schedule Editor -->
+    <section class="card whide">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="step-badge">3</span>
+          <div>
+            <h2 class="card-title">
+              Times &amp; Schedule Grid
+              <span class="info-tip" tabindex="0" data-tip="Drag chips from the tray below into slots. Dropping on a filled slot pushes chips right, skipping recess.">i</span>
+            </h2>
+            <p class="card-desc">Set start/end times, then drag subject chips onto the timetable.</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnClearTimes">Clear Times</button>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="btnClearTable">Clear Table</button>
+        </div>
+      </div>
+
+      <div class="time-inputs-grid" id="timeInputs"></div>
+
+      <div class="table-scroll">
+        <table class="editor-table">
+          <thead id="editorHead"></thead>
+          <tbody id="dayContent"></tbody>
+        </table>
+      </div>
+
+      <!-- Sorted Draggable Subject Chips Tray -->
+      <div class="chip-tray">
+        <div class="chip-tray-head">
+          <span class="chip-tray-title">
+            Subject Chips (A–Z)
+            <span class="info-tip" tabindex="0" data-tip="Sorted alphabetically ignoring emojis and symbols. Drag onto any slot or tap to select then tap a slot.">i</span>
+          </span>
+          <span class="helper-hint" id="trayStatusHint">Drag a chip onto the grid above</span>
+        </div>
+        <div class="palette-chips" id="paletteChips"></div>
+      </div>
+
+      <div class="section-tip-bar">
+        <span class="info-tip" aria-hidden="true">i</span>
+        <span>Drop a chip onto an occupied slot to push others right (skipping Recess; end-row chip is removed if pushed off). Hover a chip's <strong>top</strong> for <strong>×</strong> to remove, or <strong>right edge</strong> for <strong>→</strong> to expand right.</span>
+      </div>
+    </section>
+
+    <!-- Step 4: Live Preview & Export -->
+    <section class="card preview-card" id="previewCard">
+      <div class="card-header whide">
+        <div class="card-title-group">
+          <span class="step-badge">4</span>
+          <div>
+            <h2 class="card-title">
+              Live Preview &amp; Export
+              <span class="info-tip" tabindex="0" data-tip="Adjust sizing, border color, or merge back-to-back periods, then print PDF (landscape) or download PNG.">i</span>
+            </h2>
+            <p class="card-desc">Adjust styling below and download as PDF or PNG.</p>
+          </div>
+        </div>
+        <span class="stats-pill" id="statsPill">5 days · 11 periods</span>
+      </div>
+
+      <div class="style-toolbar whide">
+        <div class="style-toolbar-row">
+          <label class="range-control">
+            <span>Day / Time</span>
+            <input type="range" id="fsTime" min="9" max="18" />
+            <span class="range-val" id="fsTimeVal">14px</span>
+          </label>
+
+          <div class="color-pair-chip" title="Customize Day column background & text color">
+            <span>Day</span>
+            <span class="color-dot-wrap is-bg-picker" id="dayBgWrap">
+              <input type="color" id="dayHeaderBg" title="Day column background color" aria-label="Day column background color" />
+            </span>
+            <span class="color-dot-wrap is-text-picker" id="dayFgWrap">
+              <input type="color" id="dayHeaderColor" title="Day column font color" aria-label="Day column font color" />
+            </span>
+          </div>
+
+          <label class="range-control">
+            <span>Subject</span>
+            <input type="range" id="fsSubject" min="10" max="24" />
+            <span class="range-val" id="fsSubjectVal">16px</span>
+          </label>
+
+          <label class="range-control">
+            <span>Row Height</span>
+            <input type="range" id="rowHeight" min="36" max="84" />
+            <span class="range-val" id="rowHeightVal">54px</span>
+          </label>
+
+          <label class="toggle-control">
+            <input type="checkbox" id="mergeConsecutive" />
+            <span>Merge consecutive</span>
+          </label>
+
+          <label class="toggle-control">
+            <input type="checkbox" id="showTimes" />
+            <span>Show times</span>
+          </label>
+
+          <label class="toggle-control">
+            <input type="checkbox" id="roundedCorners" />
+            <span>Rounded</span>
+          </label>
+        </div>
+
+        <div class="style-toolbar-row">
+          <div class="color-pair-chip" title="Customize main table body / empty cell / effect tray color">
+            <span>Table Body</span>
+            <span class="color-dot-wrap is-bg-picker" id="bodyBgWrap">
+              <input type="color" id="bodyBgColor" title="Main table body color" aria-label="Main table body color" />
+            </span>
+          </div>
+
+          <div class="color-pair-chip" title="Customize Times header background & font color">
+            <span>Times Header</span>
+            <span class="color-dot-wrap is-bg-picker" id="timeBgWrap">
+              <input type="color" id="timeHeaderBg" title="Times header background color" aria-label="Times header background color" />
+            </span>
+            <span class="color-dot-wrap is-text-picker" id="timeFgWrap">
+              <input type="color" id="timeHeaderColor" title="Times header font color" aria-label="Times header font color" />
+            </span>
+          </div>
+
+          <div class="color-pair-chip" title="Customize Recess area background & font color">
+            <span>Recess Area</span>
+            <span class="color-dot-wrap is-bg-picker" id="recessBgWrap">
+              <input type="color" id="recessBgColor" title="Recess area background color" aria-label="Recess area background color" />
+            </span>
+            <span class="color-dot-wrap is-text-picker" id="recessFgWrap">
+              <input type="color" id="recessFontColor" title="Recess area font color" aria-label="Recess area font color" />
+            </span>
+          </div>
+
+          <div class="color-pair-chip" title="Customize table border color">
+            <span>Border</span>
+            <span class="color-dot-wrap is-bg-picker" id="borderBgWrap">
+              <input type="color" id="borderColor" title="Table border color" aria-label="Table border color" />
+            </span>
+          </div>
+
+          <button type="button" class="btn btn-ghost btn-sm" id="btnResetTableColors" style="margin-left:auto" title="Reset Day, Times, Body, Recess & Border colors to defaults">
+            Reset Colors
+          </button>
+        </div>
+      </div>
+
+      <!-- Repeated Auto Theme Panel (synced with Step 2) -->
+      <div class="auto-theme-panel is-preview-panel whide">
+        <div class="auto-theme-head">
+          <span class="auto-theme-title">✨ Auto Theme</span>
+          <div class="theme-preview-dots" id="themePreviewDots2" aria-hidden="true"></div>
+        </div>
+        <div class="auto-theme-grid">
+          <div class="field">
+            <label for="autoThemeSelect2">Color Theme</label>
+            <div class="theme-action-row">
+              <select id="autoThemeSelect2"></select>
+              <button type="button" class="btn btn-primary btn-sm" id="btnApplyTheme2">Apply</button>
+              <button type="button" class="btn btn-secondary btn-sm btn-icon" id="btnShuffleTheme2" title="Shuffle colors from selected theme" aria-label="Shuffle theme colors">🔀</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="gradientMode2">Gradient (White → Color)</label>
+            <select id="gradientMode2"></select>
+          </div>
+
+          <div class="field">
+            <label for="effectMode2">Effect</label>
+            <select id="effectMode2"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <div id="preview">
+          <div class="preview-top">
+            <h2 id="prevHeader"></h2>
+            <span class="prev-meta" id="prevMeta"></span>
+          </div>
+          <div class="tt-wrap">
+            <table id="table"></table>
+          </div>
+          <div class="preview-bottom">
+            <p id="prevFooter"></p>
+            <span class="prev-watermark">Jadual Sekolah Builder</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="export-bar whide">
+        <span class="helper-hint">Tip: Landscape orientation is recommended when saving to PDF.</span>
+        <div class="export-buttons">
+          <button type="button" class="btn btn-secondary" id="btnPrintBW">Print PDF (B&amp;W)</button>
+          <button type="button" class="btn btn-secondary" id="btnPrintColor">Print PDF (Color)</button>
+          <button type="button" class="btn btn-primary" id="btnDownloadPng">Download PNG</button>
+        </div>
+      </div>
+
+      <div class="section-tip-bar whide">
+        <span class="info-tip" aria-hidden="true">i</span>
+        <span>B&amp;W Print automatically removes colors, gradients, and 3D effects for clean ink-saving pages.</span>
+      </div>
+    </section>
+
+    <footer class="app-footer whide">
+      Original concept © github.com/azrfl · Refined &amp; repaired edition · 2026
+    </footer>
   </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
   <script>
-    const picker = document.querySelector('emoji-picker');
-    const input = document.getElementById('subjectInput');
-    const emojis = document.getElementById('emojidiv');
-    picker.addEventListener('emoji-click', (event) => {
-      const emoji = event.detail.unicode;
-      const start = input.selectionStart ?? input.value.length;
-      const end = input.selectionEnd ?? input.value.length;
-      input.value =
-        input.value.slice(0, start) +
-        emoji +
-        input.value.slice(end);
-      const cursor = start + emoji.length;
-      input.focus();
-      input.setSelectionRange(cursor, cursor);
-      emojis.style.display = "none"
-    });
-    function showemoji() {
-      if (emojis.style.display == "block") {
-        emojis.style.display = "none"
-      }
-      else { emojis.style.display = "block" }
-    }
-    function printColor() {
-      document.body.classList.remove("bw-print");
-      window.print();
-    }
-    function printBW() {
-      document.body.classList.add("bw-print");
-      window.print();
-      setTimeout(() => document.body.classList.remove("bw-print"), 100);
-    }
-    const DAY_FORMATS = [
-      { name: "ISNIN-JUMAAT", value: ["ISNIN", "SELASA", "RABU", "KHAMIS", "JUMAAT"] },
-      { name: "Isnin-Jumaat", value: ["Isnin", "Selasa", "Rabu", "Khamis", "Jumaat"] },
-      { name: "ISN-JUM", value: ["ISN", "SEL", "RAB", "KHA", "JUM"] },
-      { name: "I-J", value: ["I", "S", "R", "K", "J"] },
-      { name: "Monday-Friday", value: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] },
-      { name: "M-F", value: ["M", "T", "W", "T", "F"] },
-      { name: "Sunday-Thursday", value: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"] }
-    ];
-    const samplestate =
-    {
-      "dayFormat": 0,
-      "blocks": 12,
-      "breakAt": 5,
-      "breakText": "REHAT",
-      "times": ["7:25", "7:55", "8:25", "8:55", "9:25", "9:45", "10:15", "10:45", "11:15", "11:45", "12:15", "12:45", "1:15"
-      ],
-      "subjects": ["جاوي", "BI💬", "AQH", "🎨PSV", "PJ⚽️", "MZ🎼", "👥👥", "SN🔬", "MT🧮", "BA💬", "TSM🔈️", "🩺PK", "KK👮", "SEJ", "ULUM", "RBT", "BM💬"
-      ],
-      "content": {
-        "ISNIN": [
-          "👥👥",
-          "جاوي",
-          "BI💬",
-          "BI💬",
-          "TJ",
-          "BM💬",
-          "BM💬",
-          "AQH",
-          "AQH",
-          "AQH",
-          "🎨PSV",
-          "🎨PSV"
-        ],
-        "SELASA": [
-          "MZ🎼",
-          "PJ⚽️",
-          "BM💬",
-          "BM💬",
-          "PER.",
-          "SN🔬",
-          "SN🔬",
-          "MT🧮",
-          "MT🧮",
-          "BI💬",
-          "BI💬"
-        ],
-        "RABU": [
-          "BA💬",
-          "BA💬",
-          "BM💬",
-          "BM💬",
-          "",
-          "TSM🔈️",
-          "TSM🔈️",
-          "🩺PK",
-          "🩺PK",
-          "KK👮",
-          "KK👮",
-          "KK👮"
-        ],
-        "KHAMIS": [
-          "PJ⚽️",
-          "SEJ",
-          "SEJ",
-          "BA💬",
-          "",
-          "SN🔬",
-          "SN🔬",
-          "BI💬",
-          "BI💬",
-          "MT🧮",
-          "MT🧮"
-        ],
-        "JUMAAT": [
-          "BI💬",
-          "BI💬",
-          "ULUM",
-          "ULUM",
-          "",
-          "RBT",
-          "RBT",
-          "BM💬",
-          "BM💬",
-          "MT🧮"
-        ]
-      },
-      "header": "4 GIGIH (sample)",
-      "footer": "2026",
-      "styles": {
-        "subjectBg": {
-          "🎨PSV": "hsl(1.5498411278855384,70%,85%)",
-          "جاوي": "#e39292",
-          "🇧🇮": "hsl(115.18329006305868,70%,85%)",
-          "💬BI": "hsl(145.2249674058503,70%,85%)",
-          "BI💬": "#c3e4f9",
-          "BM💬": "#9dfbdf",
-          "🥰AQH": "hsl(290.53322734053523,70%,85%)",
-          "AQH": "#13fc03",
-          "PJ⚽️": "#f2f2f2",
-          "MZ🎼": "hsl(314.7039909341056,70%,85%)",
-          "👥👥": "hsl(118.17244343699184,70%,85%)",
-          "SN🔬": "#3566f8",
-          "MT🧮": "#d1ffe5",
-          "عرب": "hsl(261.77666086609526,70%,85%)",
-          "BA💬": "#ff00d0",
-          "TAS🗣️": "hsl(34.65058713461855,70%,85%)",
-          "TSM🔈️": "hsl(215.64214037561592,70%,85%)",
-          "👨‍⚕️PK": "hsl(286.270549851156,70%,85%)",
-          "🩺PK": "hsl(316.8180099058607,70%,85%)",
-          "KK👮": "hsl(236.30525397790922,70%,85%)",
-          "SEJ": "hsl(100.59704551661656,70%,85%)",
-          "ULUM": "hsl(20.743083569617305,70%,85%)",
-          "RBT": "hsl(203.8869316759505,70%,85%)"
+    (() => {
+      const STORAGE_KEY = "tt";
+      const MIN_BLOCKS = 4;
+      const MAX_BLOCKS = 20;
+
+      const DAY_FORMATS = [
+        { name: "ISNIN-JUMAAT", value: ["ISNIN", "SELASA", "RABU", "KHAMIS", "JUMAAT"] },
+        { name: "Isnin-Jumaat", value: ["Isnin", "Selasa", "Rabu", "Khamis", "Jumaat"] },
+        { name: "ISN-JUM", value: ["ISN", "SEL", "RAB", "KHA", "JUM"] },
+        { name: "I-J", value: ["I", "S", "R", "K", "J"] },
+        { name: "Monday-Friday", value: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] },
+        { name: "M-F", value: ["M", "T", "W", "T", "F"] },
+        { name: "Sunday-Thursday", value: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"] }
+      ];
+
+      const COLOR_THEMES = {
+        pastel: {
+          label: "Pastel",
+          colors: [
+            { bg: "#dbeafe", fg: "#1e3a8a" },
+            { bg: "#dcfce7", fg: "#14532d" },
+            { bg: "#fef3c7", fg: "#78350f" },
+            { bg: "#fce7f3", fg: "#831843" },
+            { bg: "#ede9fe", fg: "#4c1d95" },
+            { bg: "#ffedd5", fg: "#7c2d12" },
+            { bg: "#cffafe", fg: "#164e63" },
+            { bg: "#fee2e2", fg: "#7f1d1d" },
+            { bg: "#e0e7ff", fg: "#312e81" },
+            { bg: "#d1fae5", fg: "#064e3b" },
+            { bg: "#f3e8ff", fg: "#581c87" },
+            { bg: "#fef9c3", fg: "#713f12" },
+            { bg: "#fae8ff", fg: "#701a75" },
+            { bg: "#e0f2fe", fg: "#0c4a6e" },
+            { bg: "#ffe4e6", fg: "#881337" },
+            { bg: "#ecfccb", fg: "#365314" },
+            { bg: "#f1f5f9", fg: "#0f172a" }
+          ]
         },
-        "subjectColor": {
-          "🎨PSV": "#000",
-          "جاوي": "#3a2727",
-          "🇧🇮": "#000",
-          "💬BI": "#000",
-          "BI💬": "#000",
-          "BM💬": "#000",
-          "🥰AQH": "#000",
-          "AQH": "#000",
-          "PJ⚽️": "#000",
-          "MZ🎼": "#000",
-          "👥👥": "#000",
-          "SN🔬": "#ffffff",
-          "MT🧮": "#000",
-          "عرب": "#000",
-          "BA💬": "#000",
-          "TAS🗣️": "#000",
-          "TSM🔈️": "#000",
-          "👨‍⚕️PK": "#000",
-          "🩺PK": "#000",
-          "KK👮": "#000",
-          "SEJ": "#000",
-          "ULUM": "#000",
-          "RBT": "#000"
+        solid: {
+          label: "Solid (Bold)",
+          colors: [
+            { bg: "#2563eb", fg: "#ffffff" },
+            { bg: "#16a34a", fg: "#ffffff" },
+            { bg: "#ea580c", fg: "#ffffff" },
+            { bg: "#db2777", fg: "#ffffff" },
+            { bg: "#7c3aed", fg: "#ffffff" },
+            { bg: "#0891b2", fg: "#ffffff" },
+            { bg: "#dc2626", fg: "#ffffff" },
+            { bg: "#ca8a04", fg: "#ffffff" },
+            { bg: "#4f46e5", fg: "#ffffff" },
+            { bg: "#059669", fg: "#ffffff" },
+            { bg: "#9333ea", fg: "#ffffff" },
+            { bg: "#0284c7", fg: "#ffffff" },
+            { bg: "#e11d48", fg: "#ffffff" },
+            { bg: "#65a30d", fg: "#ffffff" },
+            { bg: "#c026d3", fg: "#ffffff" },
+            { bg: "#0d9488", fg: "#ffffff" },
+            { bg: "#334155", fg: "#ffffff" }
+          ]
         },
-        "border": "#5c5c5c",
-        "dayBg": {},
-        "fs": {
-          "header": 12,
-          "time": 12,
-          "subject": 12,
-          "footer": 12
+        ocean: {
+          label: "Ocean (Cool)",
+          colors: [
+            { bg: "#0ea5e9", fg: "#ffffff" },
+            { bg: "#bae6fd", fg: "#0c4a6e" },
+            { bg: "#14b8a6", fg: "#ffffff" },
+            { bg: "#99f6e4", fg: "#134e4a" },
+            { bg: "#2563eb", fg: "#ffffff" },
+            { bg: "#c7d2fe", fg: "#312e81" },
+            { bg: "#06b6d4", fg: "#ffffff" },
+            { bg: "#a5f3fc", fg: "#164e63" },
+            { bg: "#0284c7", fg: "#ffffff" },
+            { bg: "#dbeafe", fg: "#1e3a8a" },
+            { bg: "#0f766e", fg: "#ffffff" },
+            { bg: "#ccfbf1", fg: "#115e59" },
+            { bg: "#3b82f6", fg: "#ffffff" },
+            { bg: "#e0f2fe", fg: "#0369a1" },
+            { bg: "#1e40af", fg: "#ffffff" },
+            { bg: "#67e8f9", fg: "#083344" },
+            { bg: "#cbd5e1", fg: "#0f172a" }
+          ]
         },
-        "fsTime": 14,
-        "fsSubject": 17
-      }
-    }
-    const state = JSON.parse(localStorage.getItem("tt")) || samplestate
-    //{
-    //dayFormat: 0, blocks: 6, breakAt: 3, breakText: "LUNCH",
-    //times: Array(10).fill(""),
-    //subjects: [],
-    //content: {},
-    //header: "", footer: "",
-    //styles: { subjectBg: {}, subjectColor: {}, border: "#ccc", fsTime: 12, fsSubject: 12 }
-    //};
-    const $ = id => document.getElementById(id);
-    const save = () => { localStorage.setItem("tt", JSON.stringify(state)); render(); };
-    function render() {
-      $("dayFormat").innerHTML = DAY_FORMATS.map((d, i) => `<option value="${i}">${d.name}</option>`).join("");
-      $("dayFormat").value = state.dayFormat;
-      $("blocks").value = state.blocks;
-      $("breakAt").value = state.breakAt;
-      $("breakText").value = state.breakText;
-      $("fsTime").value = state.styles.fsTime;
-      $("fsSubject").value = state.styles.fsSubject;
-      $("borderColor").value = state.styles.border;
-      $("timeInputs").innerHTML = "<th class='labelstart'>Time :</th>";
-      for (let i = 0; i < state.blocks + 1; i++) {
-        let celltd = document.createElement("td");
-        const inp = document.createElement("input");
-        inp.placeholder = `h:m ${i + 1} `;
-        inp.value = state.times[i] || "";
-        inp.oninput = e => {
-          state.times[i] = e.target.value;
-        };
-        inp.onblur = () => {
-          save();
-        };
-        celltd.append(inp);
-        $("timeInputs").append(celltd);
-      }
-      $("subjectChips").innerHTML = "";
-      state.subjects.forEach(s => {
-        const c = document.createElement("div");
-        c.className = "chip";
-        c.innerHTML = `${s}<button><sup>✖️</sup></button>`;
-        c.querySelector("button").onclick = () => { state.subjects = state.subjects.filter(x => x !== s); save(); };
-        $("subjectChips").append(c);
-      });
-      const days = DAY_FORMATS[state.dayFormat].value;
-      $("dayContent").innerHTML = "";
-      days.forEach(d => {
-        state.content[d] = state.content[d] || Array(10).fill("");
-        const row = document.createElement("tr");
-        row.className = "rowt";
-        row.innerHTML = `<th class="labelstart">${d}</th>`;
-        for (let i = 0; i < state.blocks; i++) {
-          let cellsel = document.createElement("td");
-          const sel = document.createElement("select");
-          const isBreak = i === state.breakAt - 1;
-          sel.innerHTML = isBreak
-            ? `<option>R</option>`
-            : `<option></option>` + state.subjects.map(s => `<option>${s}</option>`).join("");
-          sel.disabled = isBreak;
-          sel.value = state.content[d][i] || "";
-          sel.onchange = e => {
-            state.content[d][i] = e.target.value;
-            save();
-          };
-          cellsel.append(sel)
-          row.append(cellsel);
+        sunset: {
+          label: "Sunset (Warm)",
+          colors: [
+            { bg: "#fb7185", fg: "#ffffff" },
+            { bg: "#fde68a", fg: "#78350f" },
+            { bg: "#f97316", fg: "#ffffff" },
+            { bg: "#fecdd3", fg: "#881337" },
+            { bg: "#f59e0b", fg: "#ffffff" },
+            { bg: "#fed7aa", fg: "#7c2d12" },
+            { bg: "#ec4899", fg: "#ffffff" },
+            { bg: "#fbcfe8", fg: "#831843" },
+            { bg: "#e11d48", fg: "#ffffff" },
+            { bg: "#fef3c7", fg: "#92400e" },
+            { bg: "#c084fc", fg: "#ffffff" },
+            { bg: "#f5d0fe", fg: "#701a75" },
+            { bg: "#ea580c", fg: "#ffffff" },
+            { bg: "#ffedd5", fg: "#9a3412" },
+            { bg: "#be123c", fg: "#ffffff" },
+            { bg: "#fda4af", fg: "#4c0519" },
+            { bg: "#f43f5e", fg: "#ffffff" }
+          ]
+        },
+        forest: {
+          label: "Forest (Nature)",
+          colors: [
+            { bg: "#15803d", fg: "#ffffff" },
+            { bg: "#bbf7d0", fg: "#14532d" },
+            { bg: "#65a30d", fg: "#ffffff" },
+            { bg: "#d9f99d", fg: "#365314" },
+            { bg: "#047857", fg: "#ffffff" },
+            { bg: "#a7f3d0", fg: "#064e3b" },
+            { bg: "#0f766e", fg: "#ffffff" },
+            { bg: "#99f6e4", fg: "#134e4a" },
+            { bg: "#4d7c0f", fg: "#ffffff" },
+            { bg: "#ecfccb", fg: "#3f6212" },
+            { bg: "#166534", fg: "#ffffff" },
+            { bg: "#dcfce7", fg: "#166534" },
+            { bg: "#a16207", fg: "#ffffff" },
+            { bg: "#fef3c7", fg: "#713f12" },
+            { bg: "#3f6212", fg: "#ffffff" },
+            { bg: "#d1fae5", fg: "#065f46" },
+            { bg: "#e7e5e4", fg: "#292524" }
+          ]
+        },
+        earth: {
+          label: "Earth (Cozy)",
+          colors: [
+            { bg: "#d6b89a", fg: "#3b2314" },
+            { bg: "#a3b18a", fg: "#1f2a17" },
+            { bg: "#c87d55", fg: "#ffffff" },
+            { bg: "#e9d8a6", fg: "#4a3712" },
+            { bg: "#8d6e63", fg: "#ffffff" },
+            { bg: "#ccd5ae", fg: "#2c361a" },
+            { bg: "#b56576", fg: "#ffffff" },
+            { bg: "#f4e1c1", fg: "#4e342e" },
+            { bg: "#6d8b74", fg: "#ffffff" },
+            { bg: "#d4a373", fg: "#2f1e0e" },
+            { bg: "#a98467", fg: "#ffffff" },
+            { bg: "#e6ccb2", fg: "#3d2b1f" },
+            { bg: "#5f7161", fg: "#ffffff" },
+            { bg: "#ddb892", fg: "#3d2410" },
+            { bg: "#9c6644", fg: "#ffffff" },
+            { bg: "#ede0d4", fg: "#3d2b1f" },
+            { bg: "#b08968", fg: "#ffffff" }
+          ]
+        },
+        candy: {
+          label: "Candy (Vibrant)",
+          colors: [
+            { bg: "#ff6b9d", fg: "#4c0519" },
+            { bg: "#70e1f5", fg: "#083344" },
+            { bg: "#ffd166", fg: "#5c3d00" },
+            { bg: "#8ac926", fg: "#1e3a00" },
+            { bg: "#a78bfa", fg: "#2e1065" },
+            { bg: "#ff9f43", fg: "#4a2000" },
+            { bg: "#38bdf8", fg: "#082f49" },
+            { bg: "#f472b6", fg: "#500724" },
+            { bg: "#34d399", fg: "#064e3b" },
+            { bg: "#fb923c", fg: "#431407" },
+            { bg: "#c084fc", fg: "#3b0764" },
+            { bg: "#2dd4bf", fg: "#042f2e" },
+            { bg: "#facc15", fg: "#422006" },
+            { bg: "#60a5fa", fg: "#172554" },
+            { bg: "#fb7185", fg: "#4c0519" },
+            { bg: "#a3e635", fg: "#1a2e05" },
+            { bg: "#e879f9", fg: "#4a044e" }
+          ]
+        },
+        mono: {
+          label: "Minimal Mono",
+          colors: [
+            { bg: "#f8fafc", fg: "#0f172a" },
+            { bg: "#e2e8f0", fg: "#0f172a" },
+            { bg: "#cbd5e1", fg: "#0f172a" },
+            { bg: "#94a3b8", fg: "#0f172a" },
+            { bg: "#64748b", fg: "#ffffff" },
+            { bg: "#475569", fg: "#ffffff" },
+            { bg: "#334155", fg: "#ffffff" },
+            { bg: "#1e293b", fg: "#ffffff" },
+            { bg: "#f1f5f9", fg: "#1e293b" },
+            { bg: "#d6d3d1", fg: "#1c1917" },
+            { bg: "#a8a29e", fg: "#1c1917" },
+            { bg: "#78716c", fg: "#ffffff" },
+            { bg: "#57534e", fg: "#ffffff" },
+            { bg: "#44403c", fg: "#ffffff" },
+            { bg: "#292524", fg: "#ffffff" },
+            { bg: "#e7e5e4", fg: "#1c1917" },
+            { bg: "#0f172a", fg: "#ffffff" }
+          ]
         }
-        $("dayContent").append(row);
+      };
+
+      const GRADIENT_MODES = [
+        { value: "none", label: "None (Flat)" },
+        { value: "linear", label: "Linear (Top → Bottom)" },
+        { value: "linear-diag", label: "Diagonal (Corner → Corner)" },
+        { value: "radial", label: "Radial (Center Glow)" },
+        { value: "radial-corner", label: "Spotlight (Top-Left)" },
+        { value: "shine", label: "Top Gloss (Sheen)" }
+      ];
+
+      const EFFECT_MODES = [
+        { value: "none", label: "None (Classic)" },
+        { value: "button3d", label: "3D Button" },
+        { value: "holes", label: "Bantumi Holes" },
+        { value: "tile", label: "Floating Tile" },
+        { value: "pillow", label: "Pillow / Bubble" },
+        { value: "sticker", label: "Pop Sticker" },
+        { value: "inset", label: "Debossed (Pressed)" }
+      ];
+
+      const THEME_KEYS = Object.keys(COLOR_THEMES);
+      const GRADIENT_KEYS = GRADIENT_MODES.map(g => g.value);
+      const EFFECT_KEYS = EFFECT_MODES.map(e => e.value);
+
+      const DEFAULT_TABLE_COLORS = {
+        border: "#64748b",
+        dayHeaderBg: "#f1f5f9",
+        dayHeaderColor: "#0f172a",
+        timeHeaderBg: "#f8fafc",
+        timeHeaderColor: "#0f172a",
+        bodyBg: "#f8fafc",
+        bodyBgCustom: false,
+        recessBg: "#fffbeb",
+        recessColor: "#92400e"
+      };
+
+      const createSampleState = () => ({
+        dayFormat: 0,
+        blocks: 12,
+        breakAt: 5,
+        breakText: "REHAT",
+        times: ["7:25", "7:55", "8:25", "8:55", "9:25", "9:45", "10:15", "10:45", "11:15", "11:45", "12:15", "12:45", "1:15"],
+        subjects: ["جاوي", "BI💬", "AQH", "🎨PSV", "PJ⚽️", "MZ🎼", "👥👥", "SN🔬", "MT🧮", "BA💬", "TSM🔈️", "🩺PK", "KK👮", "SEJ", "ULUM", "RBT", "BM💬"],
+        content: {
+          ISNIN: ["👥👥", "جاوي", "BI💬", "BI💬", "", "BM💬", "BM💬", "AQH", "AQH", "AQH", "🎨PSV", "🎨PSV"],
+          SELASA: ["MZ🎼", "PJ⚽️", "BM💬", "BM💬", "", "SN🔬", "SN🔬", "MT🧮", "MT🧮", "BI💬", "BI💬", ""],
+          RABU: ["BA💬", "BA💬", "BM💬", "BM💬", "", "TSM🔈️", "TSM🔈️", "🩺PK", "🩺PK", "KK👮", "KK👮", "KK👮"],
+          KHAMIS: ["PJ⚽️", "SEJ", "SEJ", "BA💬", "", "SN🔬", "SN🔬", "BI💬", "BI💬", "MT🧮", "MT🧮", ""],
+          JUMAAT: ["BI💬", "BI💬", "ULUM", "ULUM", "", "RBT", "RBT", "BM💬", "BM💬", "MT🧮", "", ""]
+        },
+        header: "4 GIGIH (sample)",
+        footer: "2026",
+        styles: {
+          subjectBg: {
+            "جاوي": "#fee2e2",
+            "BI💬": "#dbeafe",
+            "AQH": "#bbf7d0",
+            "🎨PSV": "#ffedd5",
+            "PJ⚽️": "#f1f5f9",
+            "MZ🎼": "#fae8ff",
+            "👥👥": "#ecfccb",
+            "SN🔬": "#2563eb",
+            "MT🧮": "#d1fae5",
+            "BA💬": "#fce7f3",
+            "TSM🔈️": "#e0e7ff",
+            "🩺PK": "#ffe4e6",
+            "KK👮": "#cffafe",
+            "SEJ": "#fef9c3",
+            "ULUM": "#fef3c7",
+            "RBT": "#e0f2fe",
+            "BM💬": "#ccfbf1"
+          },
+          subjectColor: {
+            "جاوي": "#7f1d1d",
+            "BI💬": "#1e3a8a",
+            "AQH": "#14532d",
+            "🎨PSV": "#7c2d12",
+            "PJ⚽️": "#0f172a",
+            "MZ🎼": "#701a75",
+            "👥👥": "#365314",
+            "SN🔬": "#ffffff",
+            "MT🧮": "#064e3b",
+            "BA💬": "#831843",
+            "TSM🔈️": "#312e81",
+            "🩺PK": "#881337",
+            "KK👮": "#164e63",
+            "SEJ": "#713f12",
+            "ULUM": "#78350f",
+            "RBT": "#0c4a6e",
+            "BM💬": "#134e4a"
+          },
+          border: DEFAULT_TABLE_COLORS.border,
+          dayHeaderBg: DEFAULT_TABLE_COLORS.dayHeaderBg,
+          dayHeaderColor: DEFAULT_TABLE_COLORS.dayHeaderColor,
+          timeHeaderBg: DEFAULT_TABLE_COLORS.timeHeaderBg,
+          timeHeaderColor: DEFAULT_TABLE_COLORS.timeHeaderColor,
+          bodyBg: DEFAULT_TABLE_COLORS.bodyBg,
+          bodyBgCustom: DEFAULT_TABLE_COLORS.bodyBgCustom,
+          recessBg: DEFAULT_TABLE_COLORS.recessBg,
+          recessColor: DEFAULT_TABLE_COLORS.recessColor,
+          fsTime: 13,
+          fsSubject: 15,
+          rowHeight: 54,
+          mergeConsecutive: true,
+          showTimes: true,
+          rounded: true,
+          theme: "pastel",
+          gradient: "none",
+          effect: "none"
+        }
       });
-      $("prevHeader").textContent = state.header;
-      $("prevFooter").textContent = state.footer;
-      $("headerText").value = state.header;
-      $("footerText").value = state.footer;
-      const t = $("table"); t.innerHTML = ""; t.style.borderColor = state.styles.border;
-      const head = document.createElement("tr");
-      head.innerHTML = `<th><sub>DAY</sub> &#9586; <sup>TIME</sup></th>`;
-      let displayIndex = 1;
-      for (let i = 0; i < state.blocks; i++) {
-        const isBreak = i === state.breakAt - 1;
-        const label = isBreak ? "R" : displayIndex++;
-        const start = state.times[i] || "";
-        const end = state.times[i + 1] || "";
-        head.innerHTML += `
- <th class="timeCell" style="font-size:${state.styles.fsTime}px">
- <span class="start">${start}</span>
- ${label}
- <span class="end">${end}</span>
- </th>
- `;
+
+      /* ---------- Color Utilities ---------- */
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
       }
-      t.append(head);
-      days.forEach((d, di) => {
-        const r = document.createElement("tr");
-        r.innerHTML = `<th style="font-size:${state.styles.fsTime * 1.5}px" >${d}</th>`;
-        for (let i = 0; i < state.blocks; i++) {
-          if (i === state.breakAt - 1 && di === 0) {
-            r.innerHTML += `
- <td class="lunch" rowspan="${days.length}">
- ${state.breakText.split("").join("<br>")}
- </td>`;
-            continue;
+
+      function hslToHex(h, s, l) {
+        h = ((Number(h) % 360) + 360) % 360;
+        s = clamp(Number(s), 0, 100) / 100;
+        l = clamp(Number(l), 0, 100) / 100;
+        const a = s * Math.min(l, 1 - l);
+        const f = n => {
+          const k = (n + h / 30) % 12;
+          const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+          return Math.round(255 * color).toString(16).padStart(2, "0");
+        };
+        return `#${f(0)}${f(8)}${f(4)}`;
+      }
+
+      function normalizeHexColor(input, fallback = "#e2e8f0") {
+        if (typeof input !== "string") return fallback;
+        const c = input.trim();
+        if (/^#[0-9a-fA-F]{6}$/.test(c)) return c.toLowerCase();
+        if (/^#[0-9a-fA-F]{3}$/.test(c)) {
+          return `#${c[1]}${c[1]}${c[2]}${c[2]}${c[3]}${c[3]}`.toLowerCase();
+        }
+        const hslMatch = c.match(/^hsla?\(\s*([\d.]+)(?:deg)?\s*,\s*([\d.]+)%\s*,\s*([\d.]+)%/i);
+        if (hslMatch) {
+          return hslToHex(hslMatch[1], hslMatch[2], hslMatch[3]);
+        }
+        const rgbMatch = c.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+        if (rgbMatch) {
+          const toHex = n => clamp(parseInt(n, 10), 0, 255).toString(16).padStart(2, "0");
+          return `#${toHex(rgbMatch[1])}${toHex(rgbMatch[2])}${toHex(rgbMatch[3])}`;
+        }
+        return fallback;
+      }
+
+      function isLightHex(hex) {
+        const safe = normalizeHexColor(hex, "#ffffff");
+        const r = parseInt(safe.slice(1, 3), 16);
+        const g = parseInt(safe.slice(3, 5), 16);
+        const b = parseInt(safe.slice(5, 7), 16);
+        return (r * 299 + g * 587 + b * 114) / 1000 > 155;
+      }
+
+      function getReadableText(bgHex) {
+        return isLightHex(bgHex) ? "#0f172a" : "#ffffff";
+      }
+
+      function hexToRgb(hex) {
+        const safe = normalizeHexColor(hex, "#e2e8f0");
+        return {
+          r: parseInt(safe.slice(1, 3), 16),
+          g: parseInt(safe.slice(3, 5), 16),
+          b: parseInt(safe.slice(5, 7), 16)
+        };
+      }
+
+      function mixHex(hexA, hexB, weightB = 0.5) {
+        const a = hexToRgb(hexA);
+        const b = hexToRgb(hexB);
+        const w = clamp(weightB, 0, 1);
+        const r = Math.round(a.r * (1 - w) + b.r * w);
+        const g = Math.round(a.g * (1 - w) + b.g * w);
+        const bl = Math.round(a.b * (1 - w) + b.b * w);
+        return `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${bl.toString(16).padStart(2, "0")}`;
+      }
+
+      function darkenHex(hex, amount = 0.28) {
+        return mixHex(hex, "#0f172a", amount);
+      }
+
+      function lightenHex(hex, amount = 0.5) {
+        return mixHex(hex, "#ffffff", amount);
+      }
+
+      function hexToRgba(hex, alpha = 1) {
+        const { r, g, b } = hexToRgb(hex);
+        return `rgba(${r}, ${g}, ${b}, ${clamp(alpha, 0, 1)})`;
+      }
+
+      function getGradientBackground(bgHex, gradientMode, fgHex) {
+        const bg = normalizeHexColor(bgHex, "#e2e8f0");
+        if (!gradientMode || gradientMode === "none") return bg;
+
+        // Keep light text legible on darker colors by softening the white hotspot slightly
+        const lightText = isLightHex(fgHex || getReadableText(bg));
+        const whiteStop = lightText ? lightenHex(bg, 0.48) : "#ffffff";
+        const midTint = lightenHex(bg, lightText ? 0.22 : 0.48);
+
+        switch (gradientMode) {
+          case "linear":
+            return `linear-gradient(180deg, ${whiteStop} 0%, ${bg} 100%)`;
+          case "linear-diag":
+            return `linear-gradient(135deg, ${whiteStop} 0%, ${bg} 82%)`;
+          case "radial":
+            return lightText
+              ? `radial-gradient(circle at 50% 20%, ${whiteStop} 0%, ${bg} 78%)`
+              : `radial-gradient(circle at 50% 35%, #ffffff 0%, ${bg} 82%)`;
+          case "radial-corner":
+            return `radial-gradient(circle at 18% 18%, ${whiteStop} 0%, ${bg} 82%)`;
+          case "shine":
+            return `linear-gradient(180deg, ${whiteStop} 0%, ${midTint} 36%, ${bg} 100%)`;
+          default:
+            return bg;
+        }
+      }
+
+      function applyEffectStyle(el, bgHex, fgHex, effectMode, compact = false) {
+        const bg = normalizeHexColor(bgHex, "#e2e8f0");
+        const dark = darkenHex(bg, 0.30);
+        const edge = darkenHex(bg, 0.22);
+        const lightText = isLightHex(fgHex || getReadableText(bg));
+
+        el.style.border = "";
+        el.style.boxShadow = "";
+        el.style.textShadow = lightText && state.styles.gradient !== "none"
+          ? "0 1px 2px rgba(15, 23, 42, 0.42)"
+          : "";
+
+        switch (effectMode) {
+          case "button3d":
+            el.style.border = `1px solid ${edge}`;
+            el.style.boxShadow = compact
+              ? `inset 0 1px 0 rgba(255, 255, 255, ${lightText ? 0.3 : 0.62}), ` +
+                `0 2px 0 ${dark}, ` +
+                `0 3px 5px -1px rgba(15, 23, 42, 0.2)`
+              : `inset 0 2px 0 rgba(255, 255, 255, ${lightText ? 0.32 : 0.65}), ` +
+                `0 4px 0 ${dark}, ` +
+                `0 5px 9px -2px rgba(15, 23, 42, 0.24)`;
+            break;
+          case "holes":
+            el.style.border = "1px solid rgba(15, 23, 42, 0.14)";
+            el.style.boxShadow = compact
+              ? `inset 0 3px 6px rgba(15, 23, 42, ${lightText ? 0.42 : 0.26}), ` +
+                `inset 0 -2px 3px rgba(255, 255, 255, ${lightText ? 0.25 : 0.62})`
+              : `inset 0 7px 14px rgba(15, 23, 42, ${lightText ? 0.42 : 0.28}), ` +
+                `inset 0 2px 4px rgba(15, 23, 42, 0.22), ` +
+                `inset 0 -3px 6px rgba(255, 255, 255, ${lightText ? 0.28 : 0.65}), ` +
+                `0 1px 0 rgba(255, 255, 255, 0.85)`;
+            break;
+          case "tile":
+            el.style.border = "1px solid rgba(15, 23, 42, 0.10)";
+            el.style.boxShadow = compact
+              ? `0 2px 5px -1px rgba(15, 23, 42, 0.16), 0 1px 1px rgba(15, 23, 42, 0.08)`
+              : `0 3px 8px -2px rgba(15, 23, 42, 0.16), 0 1px 2px rgba(15, 23, 42, 0.08)`;
+            break;
+          case "pillow":
+            el.style.border = "1px solid rgba(255, 255, 255, 0.55)";
+            el.style.boxShadow = compact
+              ? `inset 0 3px 5px rgba(255, 255, 255, ${lightText ? 0.35 : 0.7}), ` +
+                `inset 0 -3px 5px ${hexToRgba(darkenHex(bg, 0.36), 0.34)}, ` +
+                `0 2px 4px -1px rgba(15, 23, 42, 0.16)`
+              : `inset 0 5px 9px rgba(255, 255, 255, ${lightText ? 0.35 : 0.72}), ` +
+                `inset 0 -5px 9px ${hexToRgba(darkenHex(bg, 0.36), 0.36)}, ` +
+                `0 3px 6px -2px rgba(15, 23, 42, 0.18)`;
+            break;
+          case "sticker":
+            el.style.border = compact ? "1.5px solid #0f172a" : "2px solid #0f172a";
+            el.style.boxShadow = compact ? "2px 2px 0 #0f172a" : "3px 3px 0 #0f172a";
+            break;
+          case "inset":
+            el.style.border = "1px solid rgba(15, 23, 42, 0.12)";
+            el.style.boxShadow = compact
+              ? `inset 0 2px 4px rgba(15, 23, 42, ${lightText ? 0.34 : 0.2}), ` +
+                `inset 0 -1px 2px rgba(255, 255, 255, ${lightText ? 0.25 : 0.55})`
+              : `inset 0 4px 8px rgba(15, 23, 42, ${lightText ? 0.36 : 0.2}), ` +
+                `inset 0 -2px 4px rgba(255, 255, 255, ${lightText ? 0.25 : 0.58}), ` +
+                `0 1px 0 rgba(255, 255, 255, 0.8)`;
+            break;
+          default:
+            break;
+        }
+      }
+
+      function getThemeColors(themeKey) {
+        return (COLOR_THEMES[themeKey] || COLOR_THEMES.pastel).colors;
+      }
+
+      function nextPaletteColor(index, themeKey = state?.styles?.theme || "pastel") {
+        const list = getThemeColors(themeKey);
+        return list[index % list.length];
+      }
+
+      /* ---------- State Management ---------- */
+      function sanitizeState(raw) {
+        const fallback = createSampleState();
+        if (!raw || typeof raw !== "object") return fallback;
+
+        const dayFormat = clamp(Number.isFinite(+raw.dayFormat) ? Math.floor(+raw.dayFormat) : 0, 0, DAY_FORMATS.length - 1);
+        const blocks = clamp(Number.isFinite(+raw.blocks) ? Math.floor(+raw.blocks) : 12, MIN_BLOCKS, MAX_BLOCKS);
+        const rawBreak = Number.isFinite(+raw.breakAt) ? Math.floor(+raw.breakAt) : 0;
+        const breakAt = clamp(rawBreak, 0, blocks);
+        const subjects = Array.isArray(raw.subjects)
+          ? [...new Set(raw.subjects.map(s => String(s ?? "").trim()).filter(Boolean))]
+          : fallback.subjects;
+
+        const rawStyles = raw.styles && typeof raw.styles === "object" ? raw.styles : {};
+        const subjectBg = {};
+        const subjectColor = {};
+
+        // Preserve valid normalized colors for all existing subjects
+        const rawBg = rawStyles.subjectBg && typeof rawStyles.subjectBg === "object" ? rawStyles.subjectBg : {};
+        const rawFg = rawStyles.subjectColor && typeof rawStyles.subjectColor === "object" ? rawStyles.subjectColor : {};
+
+        Object.keys(rawBg).forEach(k => {
+          subjectBg[k] = normalizeHexColor(rawBg[k], "#e2e8f0");
+        });
+        Object.keys(rawFg).forEach(k => {
+          subjectColor[k] = normalizeHexColor(rawFg[k], "#0f172a");
+        });
+
+        subjects.forEach((s, idx) => {
+          if (!subjectBg[s]) {
+            const p = nextPaletteColor(idx, "pastel");
+            subjectBg[s] = p.bg;
+            subjectColor[s] = subjectColor[s] || p.fg;
           }
-          if (i === state.breakAt - 1) continue;
-          const s = state.content[d][i];
-          r.innerHTML += `
- <td class="dayCell" style="
- background:${state.styles.subjectBg[s] || '#f2f2f2'};
- color:${state.styles.subjectColor[s] || '#000'};
- font-size:${state.styles.fsSubject}px">
- ${s || ""}
- </td>`;
+          if (!subjectColor[s]) {
+            subjectColor[s] = getReadableText(subjectBg[s]);
+          }
+        });
+
+        const content = {};
+        const sourceContent = raw.content && typeof raw.content === "object" ? raw.content : {};
+        Object.keys(sourceContent).forEach(k => {
+          content[k] = Array.isArray(sourceContent[k])
+            ? sourceContent[k].map(v => String(v ?? ""))
+            : [];
+        });
+
+        const days = DAY_FORMATS[dayFormat].value;
+        days.forEach(d => {
+          if (!Array.isArray(content[d])) content[d] = [];
+        });
+
+        return {
+          dayFormat,
+          blocks,
+          breakAt,
+          breakText: typeof raw.breakText === "string" ? raw.breakText : "REHAT",
+          times: Array.isArray(raw.times) ? raw.times.map(t => String(t ?? "")) : [],
+          subjects,
+          content,
+          header: typeof raw.header === "string" ? raw.header : "",
+          footer: typeof raw.footer === "string" ? raw.footer : "",
+          styles: {
+            subjectBg,
+            subjectColor,
+            border: normalizeHexColor(rawStyles.border, DEFAULT_TABLE_COLORS.border),
+            dayHeaderBg: normalizeHexColor(rawStyles.dayHeaderBg, DEFAULT_TABLE_COLORS.dayHeaderBg),
+            dayHeaderColor: normalizeHexColor(rawStyles.dayHeaderColor, DEFAULT_TABLE_COLORS.dayHeaderColor),
+            timeHeaderBg: normalizeHexColor(rawStyles.timeHeaderBg, DEFAULT_TABLE_COLORS.timeHeaderBg),
+            timeHeaderColor: normalizeHexColor(rawStyles.timeHeaderColor, DEFAULT_TABLE_COLORS.timeHeaderColor),
+            bodyBg: normalizeHexColor(rawStyles.bodyBg, DEFAULT_TABLE_COLORS.bodyBg),
+            bodyBgCustom: Boolean(rawStyles.bodyBgCustom),
+            recessBg: normalizeHexColor(rawStyles.recessBg, DEFAULT_TABLE_COLORS.recessBg),
+            recessColor: normalizeHexColor(rawStyles.recessColor, DEFAULT_TABLE_COLORS.recessColor),
+            fsTime: clamp(Number.isFinite(+rawStyles.fsTime) ? +rawStyles.fsTime : 13, 9, 18),
+            fsSubject: clamp(Number.isFinite(+rawStyles.fsSubject) ? +rawStyles.fsSubject : 15, 10, 24),
+            rowHeight: clamp(Number.isFinite(+rawStyles.rowHeight) ? +rawStyles.rowHeight : 54, 36, 84),
+            mergeConsecutive: typeof rawStyles.mergeConsecutive === "boolean" ? rawStyles.mergeConsecutive : true,
+            showTimes: typeof rawStyles.showTimes === "boolean" ? rawStyles.showTimes : true,
+            rounded: typeof rawStyles.rounded === "boolean" ? rawStyles.rounded : true,
+            theme: THEME_KEYS.includes(rawStyles.theme) ? rawStyles.theme : "pastel",
+            gradient: GRADIENT_KEYS.includes(rawStyles.gradient) ? rawStyles.gradient : "none",
+            effect: EFFECT_KEYS.includes(rawStyles.effect) ? rawStyles.effect : "none"
+          }
+        };
+      }
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return createSampleState();
+          return sanitizeState(JSON.parse(saved));
+        } catch {
+          return createSampleState();
         }
-        t.append(r);
-      });
-    }
-    $("dayFormat").onchange = e => { state.dayFormat = +e.target.value; save(); };
-    $("blocks").oninput = e => { state.blocks = +e.target.value; save(); };
-    $("breakAt").oninput = e => { state.breakAt = +e.target.value; save(); };
-    $("breakText").oninput = e => { state.breakText = e.target.value; save(); };
-    $("headerText").oninput = e => { state.header = e.target.value; save(); };
-    $("footerText").oninput = e => { state.footer = e.target.value; save(); };
-    $("fsTime").oninput = e => { state.styles.fsTime = +e.target.value; save(); };
-    $("fsSubject").oninput = e => { state.styles.fsSubject = +e.target.value; save(); };
-    $("borderColor").oninput = e => { state.styles.border = e.target.value; save(); };
-    $("subjectInput").onkeyup = e => {
-      if (e.key === "," || e.key === "Enter") {
-        const v = e.target.value.replace(",", "").trim();
-        if (v && !state.subjects.includes(v)) {
-          state.subjects.push(v);
-          state.styles.subjectBg[v] = `hsl(${Math.random() * 360},70%,85%)`;
-          state.styles.subjectColor[v] = "#000";
+      }
+
+      let state = loadState();
+      let lastUndoSnapshot = null;
+      let activeDrag = null; // { source: "palette" | "board", subject, day?, index? }
+      let selectedPaletteSubject = null; // tap-to-place fallback
+      let pendingAnims = new Map(); // "day::index" -> "snap" | "push" | "grow"
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Storage full or disabled; ignore gracefully
         }
-        e.target.value = ""; save();
-      }; renderSubjectStyleControls()
-    };
-    function renderSubjectStyleControls() {
-      const wrap = document.getElementById("subjectStyleControls");
-      wrap.innerHTML = "<span>Set Background & Font color </span>";
-      const row = document.createElement("div");
-      row.className = "row";
-      state.subjects.forEach(s => {
-        state.styles.subjectBg[s] ||= `hsl(${Math.random() * 360},70%,85%)`;
-        state.styles.subjectColor[s] ||= "#000000";
-        const box = document.createElement("div");
-        box.style.display = "flex";
-        box.style.alignItems = "center";
-        box.style.gap = "6px";
-        box.style.background = state.styles.subjectBg[s];
-        box.style.color = state.styles.subjectColor[s];
-        box.innerHTML = `
- 
- <input type="color" value="${state.styles.subjectBg[s]}" class="bgpicker" style="background-Color:${state.styles.subjectBg[s]}">
- <label>${s}</label>
- <input type="color" value="${state.styles.subjectColor[s]}" class="fontpicker" >
- `;
-        const [bg, font] = box.querySelectorAll("input");
-        bg.oninput = e => { state.styles.subjectBg[s] = e.target.value; bg.style.backgroundColor = e.target.value; box.style.backgroundColor = e.target.value; save(); };
-        font.oninput = e => { state.styles.subjectColor[s] = e.target.value; box.style.color = e.target.value; save(); };
-        row.append(box);
+      }
+
+      function saveUndoSnapshot() {
+        lastUndoSnapshot = JSON.stringify(state);
+      }
+
+      function restoreUndo() {
+        if (!lastUndoSnapshot) return;
+        state = sanitizeState(JSON.parse(lastUndoSnapshot));
+        lastUndoSnapshot = null;
+        persist();
+        renderAll();
+        showToast("Changes undone.");
+      }
+
+      /* ---------- DOM Helpers ---------- */
+      const $ = id => document.getElementById(id);
+
+      function getDays() {
+        return DAY_FORMATS[state.dayFormat].value;
+      }
+
+      function ensureDayArray(day) {
+        if (!Array.isArray(state.content[day])) {
+          state.content[day] = [];
+        }
+        return state.content[day];
+      }
+
+      function isBreakIndex(i) {
+        return state.breakAt >= 1 && state.breakAt <= state.blocks && i === state.breakAt - 1;
+      }
+
+      function getValidIndices() {
+        const list = [];
+        for (let i = 0; i < state.blocks; i++) {
+          if (!isBreakIndex(i)) list.push(i);
+        }
+        return list;
+      }
+
+      function getSubjectSortKey(name) {
+        return String(name || "")
+          .replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\p{P}\p{S}\s]+/gu, "")
+          .trim();
+      }
+
+      function getSortedSubjects() {
+        return [...state.subjects].sort((a, b) => {
+          const ka = getSubjectSortKey(a);
+          const kb = getSubjectSortKey(b);
+          if (ka && !kb) return -1;
+          if (!ka && kb) return 1;
+          if (ka && kb) {
+            const cmp = ka.localeCompare(kb, undefined, { sensitivity: "base", numeric: true });
+            if (cmp !== 0) return cmp;
+          }
+          return a.localeCompare(b, undefined, { sensitivity: "base" });
+        });
+      }
+
+      function setChipVisual(el, subject) {
+        const bg = normalizeHexColor(state.styles.subjectBg[subject], "#e2e8f0");
+        const fg = normalizeHexColor(state.styles.subjectColor[subject], getReadableText(bg));
+        el.style.background = getGradientBackground(bg, state.styles.gradient, fg);
+        el.style.color = fg;
+        applyEffectStyle(el, bg, fg, state.styles.effect, true);
+        if (state.styles.effect === "none") {
+          el.style.borderColor = isLightHex(bg) ? "rgba(15, 23, 42, 0.16)" : "rgba(15, 23, 42, 0.1)";
+        }
+      }
+
+      function updateEditorChipColors(subject) {
+        document.querySelectorAll(".board-chip, .palette-chip").forEach(el => {
+          if (el.dataset.subject === subject) {
+            setChipVisual(el, subject);
+          }
+        });
+      }
+
+      function insertChipWithPush(day, targetIdx, subject, animKind = "snap") {
+        const rowData = ensureDayArray(day);
+        const valid = getValidIndices();
+        const pos = valid.indexOf(targetIdx);
+        if (pos === -1) return null;
+
+        let destroyed = null;
+        if (!(rowData[targetIdx] || "")) {
+          rowData[targetIdx] = subject;
+          pendingAnims.set(`${day}::${targetIdx}`, animKind);
+          return null;
+        }
+
+        // Physical rail push: shift right up to the next empty slot (skipping recess)
+        const vals = valid.map(i => rowData[i] || "");
+        let gap = -1;
+        for (let k = pos; k < vals.length; k++) {
+          if (!vals[k]) {
+            gap = k;
+            break;
+          }
+        }
+
+        if (gap !== -1) {
+          for (let k = gap; k > pos; k--) {
+            vals[k] = vals[k - 1];
+            pendingAnims.set(`${day}::${valid[k]}`, "push");
+          }
+        } else {
+          // Row is full from pos to end -> end chip gets pushed off and destroyed
+          destroyed = vals[vals.length - 1] || null;
+          for (let k = vals.length - 1; k > pos; k--) {
+            vals[k] = vals[k - 1];
+            pendingAnims.set(`${day}::${valid[k]}`, "push");
+          }
+        }
+
+        vals[pos] = subject;
+        pendingAnims.set(`${day}::${targetIdx}`, animKind);
+
+        valid.forEach((slotIdx, k) => {
+          rowData[slotIdx] = vals[k];
+        });
+
+        return destroyed;
+      }
+
+      function expandChipRight(day, sourceIdx) {
+        const rowData = ensureDayArray(day);
+        const subj = rowData[sourceIdx] || "";
+        if (!subj) return;
+
+        const valid = getValidIndices();
+        const pos = valid.indexOf(sourceIdx);
+        if (pos === -1 || pos >= valid.length - 1) return;
+
+        const nextSlot = valid[pos + 1];
+        saveUndoSnapshot();
+        const destroyed = insertChipWithPush(day, nextSlot, subj, "grow");
+        persist();
+        renderScheduleEditor();
+        renderPreview();
+        if (destroyed) {
+          showToast(`Pushed "${destroyed}" off ${day}.`, { undo: true });
+        }
+      }
+
+      function disposeChipAt(day, colIdx, chipEl) {
+        const rowData = ensureDayArray(day);
+        const removed = rowData[colIdx] || "";
+        if (!removed) return;
+
+        const finish = () => {
+          saveUndoSnapshot();
+          rowData[colIdx] = "";
+          persist();
+          renderScheduleEditor();
+          renderPreview();
+          showToast(`Removed "${removed}" from ${day}.`, { undo: true });
+        };
+
+        if (chipEl) {
+          chipEl.classList.add("is-disposing");
+          setTimeout(finish, 150);
+        } else {
+          finish();
+        }
+      }
+
+      function slugifyFileName(str) {
+        const cleaned = String(str || "")
+          .replace(/[^\w\s-]/g, "")
+          .trim()
+          .replace(/\s+/g, "-");
+        return cleaned ? `Jadual-${cleaned}.png` : "Jadual.png";
+      }
+
+      /* ---------- Toast Notifications ---------- */
+      function showToast(message, options = {}) {
+        const { undo = false, error = false, duration = undo ? 6500 : 2800 } = options;
+        const region = $("toastRegion");
+        const toast = document.createElement("div");
+        toast.className = "toast" + (error ? " is-error" : "");
+
+        const span = document.createElement("span");
+        span.textContent = message;
+        toast.appendChild(span);
+
+        if (undo) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = "Undo";
+          btn.onclick = () => {
+            restoreUndo();
+            toast.remove();
+          };
+          toast.appendChild(btn);
+        }
+
+        region.appendChild(toast);
+        setTimeout(() => {
+          toast.style.transition = "opacity 180ms ease, transform 180ms ease";
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(6px)";
+          setTimeout(() => toast.remove(), 200);
+        }, duration);
+      }
+
+      /* ---------- Targeted Render Functions ---------- */
+      function renderSetupValues() {
+        const df = $("dayFormat");
+        if (df.options.length !== DAY_FORMATS.length) {
+          df.innerHTML = "";
+          DAY_FORMATS.forEach((d, i) => {
+            const opt = document.createElement("option");
+            opt.value = String(i);
+            opt.textContent = d.name;
+            df.appendChild(opt);
+          });
+        }
+        df.value = String(state.dayFormat);
+
+        if (document.activeElement !== $("blocks")) {
+          $("blocks").value = String(state.blocks);
+        }
+        $("breakAt").max = String(state.blocks);
+        if (document.activeElement !== $("breakAt")) {
+          $("breakAt").value = String(state.breakAt);
+        }
+        if (document.activeElement !== $("breakText")) {
+          $("breakText").value = state.breakText;
+        }
+        if (document.activeElement !== $("headerText")) {
+          $("headerText").value = state.header;
+        }
+        if (document.activeElement !== $("footerText")) {
+          $("footerText").value = state.footer;
+        }
+      }
+
+      function renderThemePreviewDots(themeKey) {
+        const colors = getThemeColors(themeKey);
+        ["themePreviewDots", "themePreviewDots2"].forEach(id => {
+          const container = $(id);
+          if (!container) return;
+          container.innerHTML = "";
+          colors.slice(0, 7).forEach(c => {
+            const dot = document.createElement("span");
+            dot.className = "theme-dot";
+            dot.style.background = getGradientBackground(c.bg, state.styles.gradient, c.fg);
+            applyEffectStyle(dot, c.bg, c.fg, state.styles.effect, true);
+            container.appendChild(dot);
+          });
+        });
+      }
+
+      function renderAutoThemeControls() {
+        const themeVal = THEME_KEYS.includes(state.styles.theme) ? state.styles.theme : "pastel";
+
+        ["autoThemeSelect", "autoThemeSelect2"].forEach(id => {
+          const themeSel = $(id);
+          if (!themeSel) return;
+          if (themeSel.options.length !== THEME_KEYS.length) {
+            themeSel.innerHTML = "";
+            THEME_KEYS.forEach(key => {
+              const opt = document.createElement("option");
+              opt.value = key;
+              opt.textContent = COLOR_THEMES[key].label;
+              themeSel.appendChild(opt);
+            });
+          }
+          themeSel.value = themeVal;
+        });
+
+        ["gradientMode", "gradientMode2"].forEach(id => {
+          const gradSel = $(id);
+          if (!gradSel) return;
+          if (gradSel.options.length !== GRADIENT_MODES.length) {
+            gradSel.innerHTML = "";
+            GRADIENT_MODES.forEach(m => {
+              const opt = document.createElement("option");
+              opt.value = m.value;
+              opt.textContent = m.label;
+              gradSel.appendChild(opt);
+            });
+          }
+          gradSel.value = state.styles.gradient;
+        });
+
+        ["effectMode", "effectMode2"].forEach(id => {
+          const effSel = $(id);
+          if (!effSel) return;
+          if (effSel.options.length !== EFFECT_MODES.length) {
+            effSel.innerHTML = "";
+            EFFECT_MODES.forEach(m => {
+              const opt = document.createElement("option");
+              opt.value = m.value;
+              opt.textContent = m.label;
+              effSel.appendChild(opt);
+            });
+          }
+          effSel.value = state.styles.effect;
+        });
+
+        renderThemePreviewDots(themeVal);
+      }
+
+      function syncColorGlyphs() {
+        const pairs = [
+          ["dayBgWrap", state.styles.dayHeaderBg],
+          ["dayFgWrap", state.styles.dayHeaderColor],
+          ["bodyBgWrap", state.styles.bodyBg],
+          ["timeBgWrap", state.styles.timeHeaderBg],
+          ["timeFgWrap", state.styles.timeHeaderColor],
+          ["recessBgWrap", state.styles.recessBg],
+          ["recessFgWrap", state.styles.recessColor],
+          ["borderBgWrap", state.styles.border]
+        ];
+        pairs.forEach(([wrapId, hex]) => {
+          const el = $(wrapId);
+          if (el) el.style.setProperty("--glyph-color", getReadableText(hex));
+        });
+      }
+
+      function renderStyleControls() {
+        $("fsTime").value = String(state.styles.fsTime);
+        $("fsTimeVal").textContent = `${state.styles.fsTime}px`;
+        $("fsSubject").value = String(state.styles.fsSubject);
+        $("fsSubjectVal").textContent = `${state.styles.fsSubject}px`;
+        $("rowHeight").value = String(state.styles.rowHeight);
+        $("rowHeightVal").textContent = `${state.styles.rowHeight}px`;
+        $("borderColor").value = normalizeHexColor(state.styles.border, DEFAULT_TABLE_COLORS.border);
+        $("dayHeaderBg").value = normalizeHexColor(state.styles.dayHeaderBg, DEFAULT_TABLE_COLORS.dayHeaderBg);
+        $("dayHeaderColor").value = normalizeHexColor(state.styles.dayHeaderColor, DEFAULT_TABLE_COLORS.dayHeaderColor);
+        $("timeHeaderBg").value = normalizeHexColor(state.styles.timeHeaderBg, DEFAULT_TABLE_COLORS.timeHeaderBg);
+        $("timeHeaderColor").value = normalizeHexColor(state.styles.timeHeaderColor, DEFAULT_TABLE_COLORS.timeHeaderColor);
+        $("bodyBgColor").value = normalizeHexColor(state.styles.bodyBg, DEFAULT_TABLE_COLORS.bodyBg);
+        $("recessBgColor").value = normalizeHexColor(state.styles.recessBg, DEFAULT_TABLE_COLORS.recessBg);
+        $("recessFontColor").value = normalizeHexColor(state.styles.recessColor, DEFAULT_TABLE_COLORS.recessColor);
+        $("mergeConsecutive").checked = Boolean(state.styles.mergeConsecutive);
+        $("showTimes").checked = Boolean(state.styles.showTimes);
+        $("roundedCorners").checked = Boolean(state.styles.rounded);
+        syncColorGlyphs();
+      }
+
+      function renderPaletteChips() {
+        const container = $("paletteChips");
+        if (!container) return;
+        container.innerHTML = "";
+
+        const sorted = getSortedSubjects();
+        if (selectedPaletteSubject && !state.subjects.includes(selectedPaletteSubject)) {
+          selectedPaletteSubject = null;
+        }
+
+        const hint = $("trayStatusHint");
+        if (hint) {
+          hint.textContent = selectedPaletteSubject
+            ? `Selected "${selectedPaletteSubject}" — tap a slot above (Esc to cancel)`
+            : "Drag a chip onto the grid above";
+        }
+
+        if (sorted.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "palette-empty";
+          empty.textContent = "Add subjects in Step 2 to get draggable chips here.";
+          container.appendChild(empty);
+          return;
+        }
+
+        sorted.forEach(subj => {
+          const chip = document.createElement("div");
+          chip.className = "palette-chip" + (selectedPaletteSubject === subj ? " is-selected" : "");
+          chip.textContent = subj;
+          chip.dataset.subject = subj;
+          chip.draggable = true;
+          chip.title = `Drag "${subj}" onto a slot (or click to select)`;
+          setChipVisual(chip, subj);
+
+          chip.addEventListener("dragstart", e => {
+            activeDrag = { source: "palette", subject: subj };
+            chip.classList.add("is-dragging");
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = "copy";
+              e.dataTransfer.setData("text/plain", subj);
+            }
+          });
+
+          chip.addEventListener("dragend", () => {
+            chip.classList.remove("is-dragging");
+            activeDrag = null;
+            document.querySelectorAll(".is-drop-target").forEach(el => el.classList.remove("is-drop-target"));
+          });
+
+          // Tap/click fallback for touchscreens or quick multi-fill
+          chip.addEventListener("click", () => {
+            selectedPaletteSubject = selectedPaletteSubject === subj ? null : subj;
+            renderPaletteChips();
+            renderScheduleEditor();
+          });
+
+          container.appendChild(chip);
+        });
+      }
+
+      function renderSubjectChips() {
+        const container = $("subjectChips");
+        container.innerHTML = "";
+
+        $("subjectCountLabel").textContent =
+          `${state.subjects.length} subject${state.subjects.length === 1 ? "" : "s"}`;
+
+        if (state.subjects.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "subject-empty";
+          empty.textContent = "No subjects yet. Type a subject above (like BM, Math, or Science) and click Add.";
+          container.appendChild(empty);
+          return;
+        }
+
+        state.subjects.forEach(subject => {
+          const bg = normalizeHexColor(state.styles.subjectBg[subject], "#e2e8f0");
+          const fg = normalizeHexColor(state.styles.subjectColor[subject], getReadableText(bg));
+          state.styles.subjectBg[subject] = bg;
+          state.styles.subjectColor[subject] = fg;
+
+          const pill = document.createElement("div");
+          pill.className = "subject-pill";
+          pill.style.background = getGradientBackground(bg, state.styles.gradient, fg);
+          pill.style.color = fg;
+          applyEffectStyle(pill, bg, fg, state.styles.effect, true);
+
+          // Background color picker
+          const bgWrap = document.createElement("span");
+          bgWrap.className = "color-dot-wrap is-bg-picker";
+          bgWrap.style.setProperty("--glyph-color", getReadableText(bg));
+          const bgInput = document.createElement("input");
+          bgInput.type = "color";
+          bgInput.value = bg;
+          bgInput.title = `Background color for ${subject}`;
+          bgInput.setAttribute("aria-label", `Background color for ${subject}`);
+          bgWrap.appendChild(bgInput);
+
+          // Label
+          const label = document.createElement("span");
+          label.className = "subject-pill-label";
+          label.textContent = subject;
+
+          // Text color picker
+          const fgWrap = document.createElement("span");
+          fgWrap.className = "color-dot-wrap is-text-picker";
+          fgWrap.style.setProperty("--glyph-color", getReadableText(fg));
+          const fgInput = document.createElement("input");
+          fgInput.type = "color";
+          fgInput.value = fg;
+          fgInput.title = `Text color for ${subject}`;
+          fgInput.setAttribute("aria-label", `Text color for ${subject}`);
+          fgWrap.appendChild(fgInput);
+
+          // Remove button
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "pill-remove";
+          removeBtn.textContent = "×";
+          removeBtn.title = `Remove ${subject}`;
+          removeBtn.setAttribute("aria-label", `Remove ${subject}`);
+
+          bgInput.addEventListener("input", e => {
+            const val = normalizeHexColor(e.target.value, bg);
+            state.styles.subjectBg[subject] = val;
+            pill.style.background = getGradientBackground(val, state.styles.gradient, state.styles.subjectColor[subject]);
+            applyEffectStyle(pill, val, state.styles.subjectColor[subject], state.styles.effect, true);
+            bgWrap.style.setProperty("--glyph-color", getReadableText(val));
+            updateEditorChipColors(subject);
+            renderPreview();
+            persist();
+          });
+
+          fgInput.addEventListener("input", e => {
+            const val = normalizeHexColor(e.target.value, fg);
+            state.styles.subjectColor[subject] = val;
+            pill.style.background = getGradientBackground(state.styles.subjectBg[subject], state.styles.gradient, val);
+            pill.style.color = val;
+            applyEffectStyle(pill, state.styles.subjectBg[subject], val, state.styles.effect, true);
+            fgWrap.style.setProperty("--glyph-color", getReadableText(val));
+            updateEditorChipColors(subject);
+            renderPreview();
+            persist();
+          });
+
+          removeBtn.addEventListener("click", () => {
+            saveUndoSnapshot();
+            state.subjects = state.subjects.filter(s => s !== subject);
+            if (selectedPaletteSubject === subject) selectedPaletteSubject = null;
+            // Clean deleted subject from schedule grid so preview stays consistent
+            Object.keys(state.content).forEach(day => {
+              if (Array.isArray(state.content[day])) {
+                state.content[day] = state.content[day].map(v => (v === subject ? "" : v));
+              }
+            });
+            persist();
+            renderSubjectChips();
+            renderPaletteChips();
+            renderScheduleEditor();
+            renderPreview();
+            showToast(`Removed "${subject}".`, { undo: true });
+          });
+
+          pill.append(bgWrap, label, fgWrap, removeBtn);
+          container.appendChild(pill);
+        });
+      }
+
+      function renderTimeInputs() {
+        const container = $("timeInputs");
+        container.innerHTML = "";
+
+        for (let i = 0; i <= state.blocks; i++) {
+          const wrap = document.createElement("div");
+          wrap.className = "time-slot-field";
+
+          const lbl = document.createElement("label");
+          lbl.htmlFor = `time-input-${i}`;
+          lbl.textContent = `T${i + 1}`;
+
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.id = `time-input-${i}`;
+          inp.placeholder = i === 0 ? "7:30" : i === state.blocks ? "End" : "h:mm";
+          inp.value = state.times[i] || "";
+          inp.autocomplete = "off";
+
+          inp.addEventListener("input", e => {
+            state.times[i] = e.target.value;
+            renderPreview();
+            persist();
+          });
+
+          wrap.append(lbl, inp);
+          container.appendChild(wrap);
+        }
+      }
+
+      function renderScheduleEditor() {
+        const thead = $("editorHead");
+        const tbody = $("dayContent");
+        thead.innerHTML = "";
+        tbody.innerHTML = "";
+
+        const validIndices = getValidIndices();
+        const lastValidSlot = validIndices[validIndices.length - 1];
+
+        // Header row
+        const headRow = document.createElement("tr");
+        const cornerTh = document.createElement("th");
+        cornerTh.className = "sticky-col";
+        cornerTh.textContent = "Day / Period";
+        headRow.appendChild(cornerTh);
+
+        let displayPeriod = 1;
+        for (let i = 0; i < state.blocks; i++) {
+          const th = document.createElement("th");
+          if (isBreakIndex(i)) {
+            th.className = "recess-head";
+            th.textContent = "R";
+            th.title = state.breakText || "Recess";
+          } else {
+            th.textContent = String(displayPeriod++);
+          }
+          headRow.appendChild(th);
+        }
+        thead.appendChild(headRow);
+
+        // Day rows
+        const days = getDays();
+        days.forEach(day => {
+          const rowData = ensureDayArray(day);
+          const tr = document.createElement("tr");
+
+          const dayTh = document.createElement("th");
+          dayTh.className = "sticky-col";
+          const inner = document.createElement("div");
+          inner.className = "day-label-inner";
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = day;
+
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.className = "row-clear-btn";
+          clearBtn.textContent = "×";
+          clearBtn.title = `Clear ${day}`;
+          clearBtn.setAttribute("aria-label", `Clear ${day}`);
+          clearBtn.addEventListener("click", () => {
+            const hasAny = rowData.slice(0, state.blocks).some((v, idx) => !isBreakIndex(idx) && v);
+            if (!hasAny) return;
+            saveUndoSnapshot();
+            for (let i = 0; i < state.blocks; i++) {
+              if (!isBreakIndex(i)) rowData[i] = "";
+            }
+            persist();
+            renderScheduleEditor();
+            renderPreview();
+            showToast(`Cleared ${day}.`, { undo: true });
+          });
+
+          inner.append(nameSpan, clearBtn);
+          dayTh.appendChild(inner);
+          tr.appendChild(dayTh);
+
+          for (let i = 0; i < state.blocks; i++) {
+            const td = document.createElement("td");
+            if (isBreakIndex(i)) {
+              td.className = "recess-col";
+              td.textContent = "R";
+              tr.appendChild(td);
+              continue;
+            }
+
+            td.className = "period-cell" + (selectedPaletteSubject ? " is-tap-ready" : "");
+            td.dataset.day = day;
+            td.dataset.index = String(i);
+
+            // Drag-over & Drop handlers (snap + push right skipping recess)
+            td.addEventListener("dragover", e => {
+              if (!activeDrag) return;
+              e.preventDefault();
+              if (e.dataTransfer) {
+                e.dataTransfer.dropEffect = activeDrag.source === "board" ? "move" : "copy";
+              }
+              td.classList.add("is-drop-target");
+            });
+
+            td.addEventListener("dragleave", e => {
+              if (!td.contains(e.relatedTarget)) {
+                td.classList.remove("is-drop-target");
+              }
+            });
+
+            td.addEventListener("drop", e => {
+              e.preventDefault();
+              td.classList.remove("is-drop-target");
+              const payload = activeDrag;
+              activeDrag = null;
+              if (!payload || !payload.subject) return;
+
+              // Ignore dropping a board chip onto its own slot
+              if (payload.source === "board" && payload.day === day && payload.index === i) {
+                return;
+              }
+
+              saveUndoSnapshot();
+              if (payload.source === "board") {
+                const srcRow = ensureDayArray(payload.day);
+                srcRow[payload.index] = "";
+              }
+              const destroyed = insertChipWithPush(day, i, payload.subject, "snap");
+              persist();
+              renderScheduleEditor();
+              renderPreview();
+              if (destroyed) {
+                showToast(`Pushed "${destroyed}" off ${day}.`, { undo: true });
+              }
+            });
+
+            // Tap-to-place fallback when a palette chip is selected
+            td.addEventListener("click", () => {
+              if (!selectedPaletteSubject) return;
+              saveUndoSnapshot();
+              const destroyed = insertChipWithPush(day, i, selectedPaletteSubject, "snap");
+              persist();
+              renderScheduleEditor();
+              renderPreview();
+              if (destroyed) {
+                showToast(`Pushed "${destroyed}" off ${day}.`, { undo: true });
+              }
+            });
+
+            const currentVal = rowData[i] || "";
+            if (!currentVal) {
+              const emptyHint = document.createElement("div");
+              emptyHint.className = "slot-empty-hint";
+              emptyHint.textContent = selectedPaletteSubject ? "+" : "";
+              td.appendChild(emptyHint);
+            } else {
+              const chip = document.createElement("div");
+              chip.className = "board-chip";
+              chip.dataset.subject = currentVal;
+              chip.draggable = true;
+              setChipVisual(chip, currentVal);
+
+              const anim = pendingAnims.get(`${day}::${i}`);
+              if (anim) {
+                chip.classList.add(`anim-${anim}`);
+              }
+
+              const label = document.createElement("span");
+              label.textContent = currentVal;
+              chip.appendChild(label);
+
+              // Hover top X button to dispose single chip
+              const disposeBtn = document.createElement("button");
+              disposeBtn.type = "button";
+              disposeBtn.className = "chip-dispose-btn";
+              disposeBtn.textContent = "×";
+              disposeBtn.title = `Remove ${currentVal}`;
+              disposeBtn.setAttribute("aria-label", `Remove ${currentVal} from ${day}`);
+              disposeBtn.draggable = false;
+              disposeBtn.addEventListener("mousedown", e => e.stopPropagation());
+              disposeBtn.addEventListener("click", e => {
+                e.stopPropagation();
+                disposeChipAt(day, i, chip);
+              });
+              chip.appendChild(disposeBtn);
+
+              // Hover right-edge arrow button to expand right (only)
+              if (i !== lastValidSlot) {
+                const expandBtn = document.createElement("button");
+                expandBtn.type = "button";
+                expandBtn.className = "chip-expand-btn";
+                expandBtn.textContent = "→";
+                expandBtn.title = `Expand ${currentVal} right`;
+                expandBtn.setAttribute("aria-label", `Expand ${currentVal} to the right`);
+                expandBtn.draggable = false;
+                expandBtn.addEventListener("mousedown", e => e.stopPropagation());
+                expandBtn.addEventListener("click", e => {
+                  e.stopPropagation();
+                  expandChipRight(day, i);
+                });
+                chip.appendChild(expandBtn);
+              } else {
+                chip.classList.add("no-expand");
+              }
+
+              chip.addEventListener("dragstart", e => {
+                activeDrag = { source: "board", subject: currentVal, day, index: i };
+                chip.classList.add("is-dragging");
+                if (e.dataTransfer) {
+                  e.dataTransfer.effectAllowed = "move";
+                  e.dataTransfer.setData("text/plain", currentVal);
+                }
+              });
+
+              chip.addEventListener("dragend", () => {
+                chip.classList.remove("is-dragging");
+                activeDrag = null;
+                document.querySelectorAll(".is-drop-target").forEach(el => el.classList.remove("is-drop-target"));
+              });
+
+              td.appendChild(chip);
+            }
+
+            tr.appendChild(td);
+          }
+
+          tbody.appendChild(tr);
+        });
+
+        pendingAnims.clear();
+      }
+
+      function renderPreview() {
+        const preview = $("preview");
+        const table = $("table");
+        const days = getDays();
+        const hasBreak = state.breakAt >= 1 && state.breakAt <= state.blocks;
+        const taughtPeriods = hasBreak ? state.blocks - 1 : state.blocks;
+
+        const rootStyle = document.documentElement.style;
+        rootStyle.setProperty("--tt-border", normalizeHexColor(state.styles.border, DEFAULT_TABLE_COLORS.border));
+        rootStyle.setProperty("--tt-row-height", `${state.styles.rowHeight}px`);
+        rootStyle.setProperty("--tt-day-bg", normalizeHexColor(state.styles.dayHeaderBg, DEFAULT_TABLE_COLORS.dayHeaderBg));
+        rootStyle.setProperty("--tt-day-fg", normalizeHexColor(state.styles.dayHeaderColor, DEFAULT_TABLE_COLORS.dayHeaderColor));
+
+        const timeBg = normalizeHexColor(state.styles.timeHeaderBg, DEFAULT_TABLE_COLORS.timeHeaderBg);
+        const timeFg = normalizeHexColor(state.styles.timeHeaderColor, DEFAULT_TABLE_COLORS.timeHeaderColor);
+        rootStyle.setProperty("--tt-time-bg", timeBg);
+        rootStyle.setProperty("--tt-time-fg", timeFg);
+        const isDefaultTime =
+          timeBg === DEFAULT_TABLE_COLORS.timeHeaderBg &&
+          timeFg === DEFAULT_TABLE_COLORS.timeHeaderColor;
+        rootStyle.setProperty("--tt-time-accent", isDefaultTime ? "#1d4ed8" : timeFg);
+
+        const bodyBg = state.styles.bodyBgCustom
+          ? normalizeHexColor(state.styles.bodyBg, DEFAULT_TABLE_COLORS.bodyBg)
+          : "#ffffff";
+        rootStyle.setProperty("--tt-body-bg", state.styles.bodyBgCustom ? bodyBg : (state.styles.effect === "none" ? "#ffffff" : "#f8fafc"));
+
+        const recessBg = normalizeHexColor(state.styles.recessBg, DEFAULT_TABLE_COLORS.recessBg);
+        const recessFg = normalizeHexColor(state.styles.recessColor, DEFAULT_TABLE_COLORS.recessColor);
+        rootStyle.setProperty("--tt-recess-bg", recessBg);
+        rootStyle.setProperty(
+          "--tt-recess-head-bg",
+          recessBg === DEFAULT_TABLE_COLORS.recessBg ? "#fef3c7" : mixHex(recessBg, isLightHex(recessBg) ? "#0f172a" : "#ffffff", 0.08)
+        );
+        rootStyle.setProperty("--tt-recess-fg", recessFg);
+
+        preview.classList.toggle("is-sharp", !state.styles.rounded);
+        const effectMode = EFFECT_KEYS.includes(state.styles.effect) ? state.styles.effect : "none";
+        const gradientMode = GRADIENT_KEYS.includes(state.styles.gradient) ? state.styles.gradient : "none";
+        table.className = "";
+        if (!state.styles.showTimes) table.classList.add("hide-times");
+        if (state.styles.bodyBgCustom) table.classList.add("has-custom-body");
+        if (effectMode !== "none") {
+          table.classList.add("has-effect", `effect-${effectMode}`);
+        }
+
+        $("prevHeader").textContent = state.header;
+        $("prevFooter").textContent = state.footer;
+        $("prevMeta").textContent = `${days.length} Days · ${taughtPeriods} Periods`;
+        $("statsPill").textContent = `${days.length} days · ${taughtPeriods} periods${hasBreak ? " + Recess" : ""}`;
+
+        table.innerHTML = "";
+
+        // Head row
+        const headTr = document.createElement("tr");
+        const cornerTh = document.createElement("th");
+        cornerTh.className = "corner-cell";
+
+        const svgNS = "http://www.w3.org/2000/svg";
+        const cornerSvg = document.createElementNS(svgNS, "svg");
+        cornerSvg.setAttribute("class", "corner-svg");
+        cornerSvg.setAttribute("viewBox", "0 0 100 100");
+        cornerSvg.setAttribute("preserveAspectRatio", "none");
+        cornerSvg.setAttribute("aria-hidden", "true");
+
+        const tri = document.createElementNS(svgNS, "polygon");
+        tri.setAttribute("class", "corner-tri-day");
+        tri.setAttribute("points", "0,100 0,0 100,100");
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("x1", "0");
+        line.setAttribute("y1", "0");
+        line.setAttribute("x2", "100");
+        line.setAttribute("y2", "100");
+        line.setAttribute("vector-effect", "non-scaling-stroke");
+        cornerSvg.append(tri, line);
+
+        const timeTag = document.createElement("span");
+        timeTag.className = "corner-time";
+        timeTag.textContent = "TIME";
+        const dayTag = document.createElement("span");
+        dayTag.className = "corner-day";
+        dayTag.textContent = "DAY";
+        cornerTh.append(cornerSvg, timeTag, dayTag);
+        headTr.appendChild(cornerTh);
+
+        let displayPeriod = 1;
+        for (let i = 0; i < state.blocks; i++) {
+          const isBreak = isBreakIndex(i);
+          const th = document.createElement("th");
+          th.className = "timeCell" + (isBreak ? " is-break-head" : "");
+          th.style.fontSize = `${state.styles.fsTime}px`;
+
+          const startSpan = document.createElement("span");
+          startSpan.className = "start";
+          startSpan.textContent = state.times[i] || "";
+
+          const labelNode = document.createTextNode(isBreak ? "R" : String(displayPeriod++));
+
+          const endSpan = document.createElement("span");
+          endSpan.className = "end";
+          endSpan.textContent = state.times[i + 1] || "";
+
+          th.append(startSpan, labelNode, endSpan);
+          headTr.appendChild(th);
+        }
+        table.appendChild(headTr);
+
+        // Day rows
+        const mergeOn = Boolean(state.styles.mergeConsecutive);
+        const breakChars = Array.from(state.breakText || "REHAT");
+
+        days.forEach((day, di) => {
+          const rowData = ensureDayArray(day);
+          const tr = document.createElement("tr");
+
+          const dayTh = document.createElement("th");
+          dayTh.className = "day-header";
+          dayTh.style.fontSize = `${Math.round(state.styles.fsTime * 1.15)}px`;
+          dayTh.textContent = day;
+          tr.appendChild(dayTh);
+
+          let i = 0;
+          while (i < state.blocks) {
+            if (isBreakIndex(i)) {
+              if (di === 0) {
+                const lunchTd = document.createElement("td");
+                lunchTd.className = "lunch";
+                lunchTd.rowSpan = days.length;
+                breakChars.forEach((ch, idx) => {
+                  if (idx > 0) lunchTd.appendChild(document.createElement("br"));
+                  lunchTd.appendChild(document.createTextNode(ch === " " ? "\u00A0" : ch));
+                });
+                tr.appendChild(lunchTd);
+              }
+              i++;
+              continue;
+            }
+
+            const subj = rowData[i] || "";
+            let span = 1;
+
+            if (mergeOn && subj) {
+              while (
+                i + span < state.blocks &&
+                !isBreakIndex(i + span) &&
+                (rowData[i + span] || "") === subj
+              ) {
+                span++;
+              }
+            }
+
+            const td = document.createElement("td");
+            td.className = "dayCell" + (subj ? "" : " is-empty-cell");
+            if (span > 1) td.colSpan = span;
+
+            const inner = document.createElement("div");
+            inner.className = "cell-inner";
+            inner.style.fontSize = `${state.styles.fsSubject}px`;
+            inner.textContent = subj;
+
+            if (subj) {
+              const bg = normalizeHexColor(state.styles.subjectBg[subj], "#e2e8f0");
+              const fg = normalizeHexColor(state.styles.subjectColor[subj], getReadableText(bg));
+              const fill = getGradientBackground(bg, gradientMode, fg);
+
+              if (effectMode === "none") {
+                td.style.background = fill;
+                td.style.color = fg;
+                if (!isLightHex(bg) && isLightHex(fg) && gradientMode !== "none") {
+                  inner.style.textShadow = "0 1px 2px rgba(15, 23, 42, 0.42)";
+                }
+              } else {
+                inner.style.background = fill;
+                inner.style.color = fg;
+                applyEffectStyle(inner, bg, fg, effectMode);
+              }
+            }
+
+            td.appendChild(inner);
+            tr.appendChild(td);
+
+            i += span;
+          }
+
+          table.appendChild(tr);
+        });
+      }
+
+      function renderAll() {
+        renderSetupValues();
+        renderAutoThemeControls();
+        renderStyleControls();
+        renderSubjectChips();
+        renderTimeInputs();
+        renderScheduleEditor();
+        renderPaletteChips();
+        renderPreview();
+      }
+
+      /* ---------- Actions ---------- */
+      function addSubjectsFromInput() {
+        const input = $("subjectInput");
+        const raw = input.value;
+        const parts = raw
+          .split(",")
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        if (parts.length === 0) {
+          input.focus();
+          return;
+        }
+
+        const addedNames = [];
+        let duplicates = 0;
+
+        parts.forEach(name => {
+          if (state.subjects.includes(name)) {
+            duplicates++;
+            return;
+          }
+          state.subjects.push(name);
+          const color = nextPaletteColor(state.subjects.length - 1);
+          state.styles.subjectBg[name] = state.styles.subjectBg[name] || color.bg;
+          state.styles.subjectColor[name] = state.styles.subjectColor[name] || color.fg;
+          addedNames.push(name);
+        });
+
+        input.value = "";
+        input.focus();
+
+        if (addedNames.length > 0) {
+          persist();
+          renderSubjectChips();
+          renderPaletteChips();
+          renderScheduleEditor();
+          renderPreview();
+          showToast(
+            addedNames.length === 1
+              ? `Added "${addedNames[0]}".`
+              : `Added ${addedNames.length} subjects.`
+          );
+        } else if (duplicates > 0) {
+          showToast("That subject already exists.");
+        }
+      }
+
+      function printColor() {
+        document.body.classList.remove("bw-print");
+        window.print();
+      }
+
+      function printBW() {
+        document.body.classList.add("bw-print");
+        const cleanup = () => {
+          document.body.classList.remove("bw-print");
+          window.removeEventListener("afterprint", cleanup);
+        };
+        window.addEventListener("afterprint", cleanup);
+        window.print();
+      }
+
+      async function downloadPNG() {
+        const btn = $("btnDownloadPng");
+        if (typeof html2canvas !== "function") {
+          showToast("PNG export library failed to load (check internet connection).", { error: true });
+          return;
+        }
+
+        const originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Generating…";
+
+        try {
+          const source = $("preview");
+          // Clone off-screen at full table width so mobile scroll never clips PNG
+          const wrapper = document.createElement("div");
+          wrapper.style.position = "fixed";
+          wrapper.style.left = "-99999px";
+          wrapper.style.top = "0";
+          wrapper.style.background = "#ffffff";
+          wrapper.style.padding = "0";
+          const targetWidth = Math.max(source.scrollWidth, 1020);
+          wrapper.style.width = `${targetWidth}px`;
+
+          const clone = source.cloneNode(true);
+          clone.style.width = `${targetWidth}px`;
+          clone.style.minWidth = `${targetWidth}px`;
+          clone.style.border = "none";
+          clone.style.boxShadow = "none";
+          clone.style.borderRadius = "0";
+          wrapper.appendChild(clone);
+          document.body.appendChild(wrapper);
+
+          const canvas = await html2canvas(clone, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff",
+            width: targetWidth
+          });
+
+          wrapper.remove();
+
+          const link = document.createElement("a");
+          link.download = slugifyFileName(state.header);
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+          showToast("PNG downloaded.");
+        } catch (err) {
+          console.error(err);
+          showToast("Could not generate PNG image.", { error: true });
+        } finally {
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }
+      }
+
+      /* ---------- Event Wiring ---------- */
+      // Setup inputs
+      $("dayFormat").addEventListener("change", e => {
+        const prevDays = getDays();
+        const nextFormat = clamp(+e.target.value, 0, DAY_FORMATS.length - 1);
+        const nextDays = DAY_FORMATS[nextFormat].value;
+
+        // Migrate existing schedule rows by day index when switching format
+        const migrated = {};
+        nextDays.forEach((nextDay, idx) => {
+          const prevDay = prevDays[idx];
+          if (prevDay && Array.isArray(state.content[prevDay])) {
+            migrated[nextDay] = [...state.content[prevDay]];
+          } else if (Array.isArray(state.content[nextDay])) {
+            migrated[nextDay] = [...state.content[nextDay]];
+          } else {
+            migrated[nextDay] = [];
+          }
+        });
+        state.content = { ...state.content, ...migrated };
+        state.dayFormat = nextFormat;
+        persist();
+        renderScheduleEditor();
+        renderPreview();
       });
-      wrap.append(row);
-    }
-    function downloadDivAsPNG(divId, fileName = "image.png") {
-      const element = document.getElementById(divId);
-      html2canvas(element, {
-        scale: 2, // higher = better quality
-        useCORS: true, // allow cross-origin images
-        backgroundColor: null // keeps transparency if needed
-      }).then(canvas => {
+
+      $("blocks").addEventListener("input", e => {
+        const val = parseInt(e.target.value, 10);
+        if (!Number.isFinite(val)) return;
+        const clamped = clamp(val, MIN_BLOCKS, MAX_BLOCKS);
+        state.blocks = clamped;
+        if (state.breakAt > clamped) state.breakAt = clamped;
+        $("breakAt").max = String(clamped);
+        $("breakAt").value = String(state.breakAt);
+        persist();
+        renderTimeInputs();
+        renderScheduleEditor();
+        renderPreview();
+      });
+
+      $("blocks").addEventListener("blur", e => {
+        e.target.value = String(state.blocks);
+      });
+
+      $("breakAt").addEventListener("input", e => {
+        const val = parseInt(e.target.value, 10);
+        if (!Number.isFinite(val)) return;
+        state.breakAt = clamp(val, 0, state.blocks);
+        persist();
+        renderScheduleEditor();
+        renderPreview();
+      });
+
+      $("breakAt").addEventListener("blur", e => {
+        e.target.value = String(state.breakAt);
+      });
+
+      $("breakText").addEventListener("input", e => {
+        state.breakText = e.target.value;
+        persist();
+        renderPreview();
+      });
+
+      $("headerText").addEventListener("input", e => {
+        state.header = e.target.value;
+        persist();
+        renderPreview();
+      });
+
+      $("footerText").addEventListener("input", e => {
+        state.footer = e.target.value;
+        persist();
+        renderPreview();
+      });
+
+      // Subject input & Emoji picker
+      $("btnAddSubject").addEventListener("click", addSubjectsFromInput);
+
+      $("subjectInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addSubjectsFromInput();
+        }
+      });
+
+      const emojiBtn = $("btnEmoji");
+      const emojiPopover = $("emojiPopover");
+      const emojiPicker = $("emojiPicker");
+      const subjectInput = $("subjectInput");
+
+      emojiBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        emojiPopover.classList.toggle("open");
+      });
+
+      emojiPicker.addEventListener("emoji-click", event => {
+        const emoji = event.detail.unicode;
+        const start = subjectInput.selectionStart ?? subjectInput.value.length;
+        const end = subjectInput.selectionEnd ?? subjectInput.value.length;
+        subjectInput.value =
+          subjectInput.value.slice(0, start) + emoji + subjectInput.value.slice(end);
+        const cursor = start + emoji.length;
+        subjectInput.focus();
+        subjectInput.setSelectionRange(cursor, cursor);
+        emojiPopover.classList.remove("open");
+      });
+
+      document.addEventListener("click", e => {
+        if (!emojiPopover.contains(e.target) && e.target !== emojiBtn) {
+          emojiPopover.classList.remove("open");
+        }
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          emojiPopover.classList.remove("open");
+          if (selectedPaletteSubject) {
+            selectedPaletteSubject = null;
+            renderPaletteChips();
+            renderScheduleEditor();
+          }
+        }
+      });
+
+      function applyAutoTheme(themeKey, shuffle = false) {
+        if (state.subjects.length === 0) {
+          showToast("Add some subjects first.");
+          return;
+        }
+        saveUndoSnapshot();
+        const key = THEME_KEYS.includes(themeKey) ? themeKey : "pastel";
+        state.styles.theme = key;
+        const palette = [...getThemeColors(key)];
+        if (shuffle) {
+          for (let i = palette.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [palette[i], palette[j]] = [palette[j], palette[i]];
+          }
+        }
+        state.subjects.forEach((s, i) => {
+          const p = palette[i % palette.length];
+          state.styles.subjectBg[s] = p.bg;
+          state.styles.subjectColor[s] = p.fg;
+        });
+        persist();
+        renderAutoThemeControls();
+        renderSubjectChips();
+        renderPaletteChips();
+        renderScheduleEditor();
+        renderPreview();
+        const label = COLOR_THEMES[key].label;
+        showToast(shuffle ? `Shuffled ${label} theme.` : `Applied ${label} theme.`, { undo: true });
+      }
+
+      // Sync both Auto Theme panels (Step 2 & Step 4)
+      function syncThemeSelects(val) {
+        ["autoThemeSelect", "autoThemeSelect2"].forEach(id => {
+          const el = $(id);
+          if (el) el.value = val;
+        });
+        renderThemePreviewDots(val);
+      }
+
+      ["autoThemeSelect", "autoThemeSelect2"].forEach(id => {
+        $(id).addEventListener("change", e => {
+          syncThemeSelects(e.target.value);
+        });
+      });
+
+      ["btnApplyTheme", "btnApplyTheme2"].forEach(id => {
+        $(id).addEventListener("click", () => {
+          applyAutoTheme($("autoThemeSelect").value, false);
+        });
+      });
+
+      ["btnShuffleTheme", "btnShuffleTheme2"].forEach(id => {
+        $(id).addEventListener("click", () => {
+          applyAutoTheme($("autoThemeSelect").value, true);
+        });
+      });
+
+      ["gradientMode", "gradientMode2"].forEach(id => {
+        $(id).addEventListener("change", e => {
+          const val = GRADIENT_KEYS.includes(e.target.value) ? e.target.value : "none";
+          state.styles.gradient = val;
+          ["gradientMode", "gradientMode2"].forEach(sid => {
+            const el = $(sid);
+            if (el) el.value = val;
+          });
+          persist();
+          renderThemePreviewDots($("autoThemeSelect").value);
+          renderSubjectChips();
+          renderPaletteChips();
+          renderScheduleEditor();
+          renderPreview();
+        });
+      });
+
+      ["effectMode", "effectMode2"].forEach(id => {
+        $(id).addEventListener("change", e => {
+          const val = EFFECT_KEYS.includes(e.target.value) ? e.target.value : "none";
+          state.styles.effect = val;
+          ["effectMode", "effectMode2"].forEach(sid => {
+            const el = $(sid);
+            if (el) el.value = val;
+          });
+          persist();
+          renderThemePreviewDots($("autoThemeSelect").value);
+          renderSubjectChips();
+          renderPaletteChips();
+          renderScheduleEditor();
+          renderPreview();
+        });
+      });
+
+      // Style controls
+      $("fsTime").addEventListener("input", e => {
+        state.styles.fsTime = +e.target.value;
+        $("fsTimeVal").textContent = `${state.styles.fsTime}px`;
+        persist();
+        renderPreview();
+      });
+
+      $("fsSubject").addEventListener("input", e => {
+        state.styles.fsSubject = +e.target.value;
+        $("fsSubjectVal").textContent = `${state.styles.fsSubject}px`;
+        persist();
+        renderPreview();
+      });
+
+      $("rowHeight").addEventListener("input", e => {
+        state.styles.rowHeight = +e.target.value;
+        $("rowHeightVal").textContent = `${state.styles.rowHeight}px`;
+        persist();
+        renderPreview();
+      });
+
+      $("borderColor").addEventListener("input", e => {
+        state.styles.border = normalizeHexColor(e.target.value, DEFAULT_TABLE_COLORS.border);
+        syncColorGlyphs();
+        persist();
+        renderPreview();
+      });
+
+      $("dayHeaderBg").addEventListener("input", e => {
+        state.styles.dayHeaderBg = normalizeHexColor(e.target.value, DEFAULT_TABLE_COLORS.dayHeaderBg);
+        syncColorGlyphs();
+        persist();
+        renderPreview();
+      });
+
+      $("dayHeaderColor").addEventListener("input", e => {
+        state.styles.dayHeaderColor = normalizeHexColor(e.target.value, DEFAULT_TABLE_COLORS.dayHeaderColor);
+        syncColorGlyphs();
+        persist();
+        renderPreview();
+      });
+
+      $("timeHeaderBg").addEventListener("input", e => {
+        state.styles.timeHeaderBg = normalizeHexColor(e.target.value, DEFAULT_TABLE_COLORS.timeHeaderBg);
+        syncColorGlyphs();
+        persist();
+        renderPreview();
+      });
+
+      $("timeHeaderColor").addEventListener("input", e => {
+        state.styles.timeHeaderColor = normalizeHexColor(e.target.value, DEFAULT_TABLE_COLORS.timeHeaderColor);
+        syncColorGlyphs();
+        persist();
+        renderPreview();
+      });
+
+      $("bodyBgColor").addEventListener("input", e => {
+        state.styles.bodyBg = normalizeHexColor(e.target.value, DEFAULT_TABLE_COLORS.bodyBg);
+        state.styles.bodyBgCustom = true;
+        syncColorGlyphs();
+        persist();
+        renderPreview();
+      });
+
+      $("recessBgColor").addEventListener("input", e => {
+        state.styles.recessBg = normalizeHexColor(e.target.value, DEFAULT_TABLE_COLORS.recessBg);
+        syncColorGlyphs();
+        persist();
+        renderPreview();
+      });
+
+      $("recessFontColor").addEventListener("input", e => {
+        state.styles.recessColor = normalizeHexColor(e.target.value, DEFAULT_TABLE_COLORS.recessColor);
+        syncColorGlyphs();
+        persist();
+        renderPreview();
+      });
+
+      $("btnResetTableColors").addEventListener("click", () => {
+        saveUndoSnapshot();
+        Object.assign(state.styles, DEFAULT_TABLE_COLORS);
+        persist();
+        renderStyleControls();
+        renderPreview();
+        showToast("Reset table area colors.", { undo: true });
+      });
+
+      $("mergeConsecutive").addEventListener("change", e => {
+        state.styles.mergeConsecutive = e.target.checked;
+        persist();
+        renderPreview();
+      });
+
+      $("showTimes").addEventListener("change", e => {
+        state.styles.showTimes = e.target.checked;
+        persist();
+        renderPreview();
+      });
+
+      $("roundedCorners").addEventListener("change", e => {
+        state.styles.rounded = e.target.checked;
+        persist();
+        renderPreview();
+      });
+
+      // Utilities
+      $("btnClearTimes").addEventListener("click", () => {
+        if (!state.times.some(Boolean)) return;
+        saveUndoSnapshot();
+        state.times = [];
+        persist();
+        renderTimeInputs();
+        renderPreview();
+        showToast("Cleared all times.", { undo: true });
+      });
+
+      function clearScheduleTable() {
+        const hasAny = getDays().some(d =>
+          ensureDayArray(d).slice(0, state.blocks).some((v, idx) => !isBreakIndex(idx) && v)
+        );
+        if (!hasAny) {
+          showToast("Schedule table is already empty.");
+          return;
+        }
+        saveUndoSnapshot();
+        getDays().forEach(d => {
+          const row = ensureDayArray(d);
+          for (let i = 0; i < state.blocks; i++) {
+            if (!isBreakIndex(i)) row[i] = "";
+          }
+        });
+        persist();
+        renderScheduleEditor();
+        renderPreview();
+        showToast("Cleared schedule table.", { undo: true });
+      }
+
+      $("btnClearTable").addEventListener("click", clearScheduleTable);
+      $("btnClearGrid").addEventListener("click", clearScheduleTable);
+
+      $("btnResetSample").addEventListener("click", () => {
+        saveUndoSnapshot();
+        state = createSampleState();
+        persist();
+        renderAll();
+        showToast("Reset to sample timetable.", { undo: true });
+      });
+
+      $("btnExportJson").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
-        link.download = fileName;
-        link.href = canvas.toDataURL("image/png");
+        link.download = slugifyFileName(state.header).replace(/\.png$/i, ".json");
+        link.href = url;
         link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+        showToast("Exported backup JSON.");
       });
-    }
-    render();
-    renderSubjectStyleControls();
+
+      $("btnImportJson").addEventListener("click", () => {
+        $("importFileInput").value = "";
+        $("importFileInput").click();
+      });
+
+      $("importFileInput").addEventListener("change", e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            saveUndoSnapshot();
+            state = sanitizeState(parsed);
+            persist();
+            renderAll();
+            showToast(`Imported "${file.name}".`, { undo: true });
+          } catch {
+            showToast("Invalid timetable JSON file.", { error: true });
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Exports
+      $("btnPrintColor").addEventListener("click", printColor);
+      $("btnPrintBW").addEventListener("click", printBW);
+      $("btnDownloadPng").addEventListener("click", downloadPNG);
+
+      // Initial render
+      renderAll();
+    })();
   </script>
 </body>
 
